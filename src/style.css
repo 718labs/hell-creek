@@ -87,9 +87,7 @@ html, body { height: 100%; overflow: hidden; background: #101c12;
 .terra-photos figcaption { font-size: 12px; opacity: .8; margin-top: 4px; text-transform: capitalize; }
 .terra-panel-close { margin-top: 14px; background: #e8b34b; color: #2a1e08; border: 0; cursor: pointer;
   font: inherit; font-weight: 900; padding: 10px 20px; border-radius: 999px; }
-.terra-binoc { position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(circle at 42% 50%, transparent 26vmin, rgba(0,0,0,.92) 27vmin),
-              radial-gradient(circle at 58% 50%, transparent 26vmin, rgba(0,0,0,.92) 27vmin); }
+.terra-binoc { position: absolute; inset: 0; pointer-events: none; }
 
 /* --- Clarity pass (Dec 28 playtest): every mode shows how to exit --- */
 .terra-hotbar { z-index: 12; } /* gear stays visible/tappable over view overlays */
@@ -469,11 +467,22 @@ body:has(#titleCard) .terra-actions, body:has(#titleCard) .terra-lamp { display:
   .terra-controls-foot .terra-autohide-row { font-size: 13.5px; }
 }
 
-/* Binoculars: twin-circle mask, zoom controls, clear exit */
+/* Binoculars: twin-circle mask, zoom controls, clear exit.
+   One dark overlay masked by BOTH circles intersected: each mask layer is
+   opaque outside its own circle and clear inside it, so the intersection is
+   opaque only outside both circles — the whole merged twin-circle shape
+   (not just the Venn overlap) stays visible. Stacked background gradients
+   cannot do this: each layer darkens everything outside its own circle. */
 .terra-binoc-mask { position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(circle at 38% 50%, transparent 34vmin, rgba(0,0,0,.55) 36vmin),
-    radial-gradient(circle at 62% 50%, transparent 34vmin, rgba(0,0,0,.55) 36vmin); }
+  background: rgba(0,0,0,.92);
+  -webkit-mask-image:
+    radial-gradient(circle at 38% 50%, transparent 34vmin, #000 36vmin),
+    radial-gradient(circle at 62% 50%, transparent 34vmin, #000 36vmin);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle at 38% 50%, transparent 34vmin, #000 36vmin),
+    radial-gradient(circle at 62% 50%, transparent 34vmin, #000 36vmin);
+  mask-composite: intersect; }
 .terra-binoc .terra-view-close { pointer-events: auto; min-width: 150px; min-height: 52px; font-size: 16px; }
 .terra-binoc-zoom { position: absolute; right: calc(14px + env(safe-area-inset-right)); top: 50%;
   transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px;
@@ -488,3 +497,4 @@ body:has(#titleCard) .terra-actions, body:has(#titleCard) .terra-lamp { display:
 .terra-species-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 12px 0; }
 .terra-species-grid div { display: flex; flex-direction: column; gap: 2px; }
 .terra-species-grid span { opacity: .92; }
+.terra-card-story { font-size: 16.5px; line-height: 1.55; margin: 10px 0 14px; }
