@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { Clock, phaseForTime, formatTime, sunAngles } from "./clock.js";
 import { Heightfield, hash2, fbm, riverCenterX } from "./terrain.js";
+import { tankStep, angleLerp, waterMode, waterSpeedScale, slopeSpeedScale } from "./controls.js";
 
 const BIOME_COLORS = {
   river: [0.45, 0.42, 0.30], floodplain: [0.30, 0.48, 0.20], forest: [0.20, 0.38, 0.20],
@@ -13,7 +14,7 @@ function mixColor(c1, c2, t) { return new THREE.Color(lerp(c1.r,c2.r,t), lerp(c1
 
 // Sky/light keyframes by sun elevation: [elevation, skyTop, horizon, fog, sun, sunI, hemiI]
 const SKY_KEYS = [
-  [-0.35, 0x050914, 0x0d1626, 0x0a1220, 0x8fb4ff, 0.0, 0.22],
+  [-0.35, 0x1a3050, 0x3a5480, 0x2a405c, 0xa9c6ff, 0.0, 0.88], // moonlit floor: never pitch black
   [-0.06, 0x2a3560, 0xe08a52, 0x9a7a68, 0xff9a55, 0.8, 0.55],
   [ 0.10, 0x4a7ec2, 0xf2c184, 0xc9b294, 0xffc27d, 1.7, 0.62],
   [ 0.45, 0x3f83d6, 0xbfe0f2, 0xc4dcee, 0xfff2dd, 2.6, 0.85],
@@ -68,7 +69,7 @@ export class Engine {
     this.spawn = world.spawn || { x: 0, z: 300, heading: 0 };
     this.player.pos.set(this.spawn.x, 0, this.spawn.z);
     this.player.heading = THREE.MathUtils.degToRad(this.spawn.heading || 0);
-    this.camYaw = this.player.heading + Math.PI; this.camPitch = 0.30; this.camDist = 10;
+    this.camYaw = this.player.heading + Math.PI; this.camPitch = 0.30; this.pitchOffset = 0; this.lookTimer = 0; this.camDist = 10;
     if (params.reset && saveSystem) saveSystem.clear();
     const saved = (!params.reset && params.time == null && saveSystem) ? saveSystem.load() : null;
     if (saved?.core) {
@@ -130,7 +131,7 @@ export class Engine {
     }
     const sg = new THREE.BufferGeometry();
     sg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    this.starMat = new THREE.PointsMaterial({ color: 0xdfeaff, size: 3.2, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false });
+    this.starMat = new THREE.PointsMaterial({ color: 0xdfeaff, size: 3.9, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false });
     this.scene.add(new THREE.Points(sg, this.starMat));
     this.sunBall = new THREE.Mesh(new THREE.SphereGeometry(46, 16, 12),
       new THREE.MeshBasicMaterial({ color: 0xffe9b0, fog: false }));
@@ -191,15 +192,15 @@ export class Engine {
         const x = (hash2(guard, 11) - 0.5) * hf.size * 0.94;
         const z = (hash2(guard, 23) - 0.5) * hf.size * 0.94;
         const h = hf.heightAt(x, z), biome = hf.biomeAt(x, z, h);
-        if (accept(biome, h, x, z)) out.push({ x, z, h, s: 0.75 + hash2(guard, 37) * 0.7, r: hash2(guard, 41) * Math.PI * 2 });
+        if (accept(biome, h, x, z)) out.push({ x, z, h, s: 0.6 + hash2(guard, 37) * 1.1, sy: 0.75 + hash2(guard, 43) * 0.9, r: hash2(guard, 41) * Math.PI * 2, tilt: (hash2(guard, 47) - 0.5) * 0.14 });
       }
       return out;
     };
     const inst = (geo, mat, spots, yFn, colorFn) => {
       const m = new THREE.InstancedMesh(geo, mat, Math.max(1, spots.length));
       spots.forEach((s, i) => {
-        dummy.position.set(s.x, yFn(s), s.z); dummy.rotation.set(0, s.r, 0);
-        dummy.scale.setScalar(s.s); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix);
+        dummy.position.set(s.x, yFn(s), s.z); dummy.rotation.set(s.tilt || 0, s.r, (s.tilt || 0) * 0.7);
+        dummy.scale.set(s.s, s.s * (s.sy || 1), s.s); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix);
         if (colorFn) m.setColorAt(i, colorFn(s, col));
       });
       m.castShadow = true; m.receiveShadow = true; m.instanceMatrix.needsUpdate = true;
@@ -211,16 +212,36 @@ export class Engine {
     const broad = place(420, (b, h) => (b === "forest" || b === "floodplain") && h > hf.waterLevel + 1);
     inst(new THREE.CylinderGeometry(0.28, 0.5, 4.6, 6), trunkMat, broad, s => s.h + 2.3 * s.s);
     inst(new THREE.IcosahedronGeometry(2.9, 0), leafMat, broad, s => s.h + 6.4 * s.s,
-      (s, c) => c.setHSL(0.29 + hash2(s.x, s.z) * 0.05, 0.5, 0.26 + hash2(s.z, s.x) * 0.12));
+      (s, c) => c.setHSL(0.23 + hash2(s.x, s.z) * 0.13, 0.42 + hash2(s.z, s.x) * 0.25, 0.20 + hash2(s.z, s.x) * 0.20));
     // Conifers: forest bench + badlands edge
     const con = place(340, (b, h) => (b === "forest" || b === "badlands") && h > hf.waterLevel + 1);
     inst(new THREE.CylinderGeometry(0.22, 0.4, 3.4, 6), trunkMat, con, s => s.h + 1.7 * s.s);
     inst(new THREE.ConeGeometry(2.0, 7.5, 7), leafMat, con, s => s.h + 6.6 * s.s,
-      (s, c) => c.setHSL(0.36, 0.45, 0.20 + hash2(s.x, s.z) * 0.1));
+      (s, c) => c.setHSL(0.32 + hash2(s.x, s.z) * 0.09, 0.38 + hash2(s.z, s.x) * 0.22, 0.16 + hash2(s.x, s.z) * 0.16));
     // Ferns / cycads: everywhere green
     const ferns = place(2600, (b, h) => b !== "badlands" && b !== "river" && h > hf.waterLevel + 0.5);
-    inst(new THREE.ConeGeometry(1.35, 1.1, 7), leafMat, ferns, s => s.h + 0.42 * s.s,
-      (s, c) => c.setHSL(0.30 + hash2(s.x, s.z) * 0.06, 0.55, 0.30 + hash2(s.z, s.x) * 0.14));
+    const fernGeo = new THREE.ConeGeometry(1.55, 0.55, 9); fernGeo.scale(1, 1, 0.72);
+    inst(fernGeo, leafMat, ferns, s => s.h + 0.30 * s.s,
+      (s, c) => c.setHSL(0.27 + hash2(s.x, s.z) * 0.10, 0.55, 0.30 + hash2(s.z, s.x) * 0.18));
+    const fernTop = new THREE.ConeGeometry(0.95, 0.7, 8);
+    inst(fernTop, leafMat, ferns, s => s.h + 0.62 * s.s,
+      (s, c) => c.setHSL(0.30 + hash2(s.z, s.x) * 0.08, 0.6, 0.36 + hash2(s.x, s.z) * 0.14));
+    // Cycads: short trunk + umbrella frond crown (palm-like)
+    const cycads = place(260, (b, h) => (b === "fern-prairie" || b === "floodplain") && h > hf.waterLevel + 0.8);
+    inst(new THREE.CylinderGeometry(0.22, 0.34, 1.6, 7), trunkMat, cycads, s => s.h + 0.8 * s.s);
+    inst(new THREE.CylinderGeometry(0.18, 2.15, 0.75, 9), leafMat, cycads, s => s.h + 1.85 * s.s,
+      (s, c) => c.setHSL(0.34 + hash2(s.x, s.z) * 0.05, 0.5, 0.26 + hash2(s.z, s.x) * 0.12));
+    // Bushes: squashed blobs
+    const bushes = place(520, (b, h) => b !== "river" && h > hf.waterLevel + 0.6);
+    const bushGeo = new THREE.IcosahedronGeometry(1.05, 0); bushGeo.scale(1.25, 0.62, 1);
+    inst(bushGeo, leafMat, bushes, s => s.h + 0.55 * s.s,
+      (s, c) => c.setHSL(0.24 + hash2(s.x, s.z) * 0.14, 0.45, 0.22 + hash2(s.z, s.x) * 0.16));
+    // Dead snags: bare tilted trunks, pale gray
+    const snags = place(90, (b, h) => h > hf.waterLevel + 1);
+    snags.forEach(s => { s.tilt = 0.12 + hash2(s.x, s.z) * 0.3; });
+    inst(new THREE.CylinderGeometry(0.07, 0.30, 5.2, 6),
+      new THREE.MeshStandardMaterial({ color: 0x9a938a, roughness: 1, flatShading: true }),
+      snags, s => s.h + 2.4 * s.s);
     // Reeds along banks
     const reeds = place(700, (b, h) => h > hf.waterLevel - 0.4 && h < hf.waterLevel + 1.4);
     inst(new THREE.CylinderGeometry(0.05, 0.09, 2.4, 5),
@@ -228,9 +249,23 @@ export class Engine {
     // Rocks, denser in badlands
     const rocks = place(420, (b, h) => h > hf.waterLevel + 0.3);
     inst(new THREE.DodecahedronGeometry(1.1, 0),
-      new THREE.MeshStandardMaterial({ color: 0x8a7a68, roughness: 1, flatShading: true }),
-      rocks, s => s.h + 0.3 * s.s);
-    this.vegCounts = { broadleaf: broad.length, conifer: con.length, ferns: ferns.length, reeds: reeds.length, rocks: rocks.length };
+      new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }),
+      rocks, s => s.h + 0.3 * s.s,
+      (s, c) => c.setHSL(0.07 + hash2(s.x, s.z) * 0.05, 0.12 + hash2(s.z, s.x) * 0.18, 0.34 + hash2(s.x, s.z) * 0.24));
+    this.vegCounts = { broadleaf: broad.length, conifer: con.length, ferns: ferns.length, cycads: cycads.length, bushes: bushes.length, snags: snags.length, reeds: reeds.length, rocks: rocks.length };
+    // Collision (Dec 28 playtest): spatial hash, circle colliders for
+    // trunks/boulders with slide-around; ferns/bushes soft pass-through.
+    this.colliders = [];
+    const addCol = (spots, r) => spots.forEach(s => this.colliders.push({ x: s.x, z: s.z, r: r * s.s }));
+    addCol(broad, 0.62); addCol(con, 0.55); addCol(cycads, 0.48); addCol(snags, 0.42); addCol(rocks, 1.05);
+    this.softSpots = [];
+    ferns.forEach(s => this.softSpots.push({ x: s.x, z: s.z, r: 1.3 * s.s }));
+    bushes.forEach(s => this.softSpots.push({ x: s.x, z: s.z, r: 1.1 * s.s }));
+    const CELL = 8; this._cell = CELL;
+    const hash = list => { const m = new Map();
+      for (const c of list) { const key = Math.floor(c.x / CELL) + "," + Math.floor(c.z / CELL);
+        if (!m.has(key)) m.set(key, []); m.get(key).push(c); } return m; };
+    this._colHash = hash(this.colliders); this._softHash = hash(this.softSpots);
   }
 
   _buildPlayer() {
@@ -254,14 +289,19 @@ export class Engine {
     for (const k of ["armL", "armR", "legL", "legR"]) {
       const m = this.parts[k]; m.geometry.translate(0, -0.36, 0); m.position.y += 0.36;
     }
+    g.rotation.order = "YXZ"; // yaw (heading) then local pitch (swim lean)
     this.scene.add(g);
-    this.player = { group: g, pos: new THREE.Vector3(), heading: 0, speed: 0, walkCycle: 0, crouch: false };
+    this.player = { group: g, pos: new THREE.Vector3(), heading: 0, speed: 0, walkCycle: 0, crouch: false, water: "dry", waterDepth: 0 };
   }
 
   _input(canvas) {
     this.keys = new Set(); this.joy = { x: 0, y: 0, active: false, id: null };
     this.look = { id: null, lx: 0, ly: 0 };
-    addEventListener("keydown", e => { this.keys.add(e.code); if (e.code === "KeyC") this.player.crouch = !this.player.crouch; });
+    addEventListener("keydown", e => {
+      if (e.code.startsWith("Arrow") || e.code.startsWith("Page")) e.preventDefault();
+      if (e.code === "KeyV" || e.code === "Home") this.resetLook();
+      this.keys.add(e.code); if (e.code === "KeyC") this.player.crouch = !this.player.crouch;
+    });
     addEventListener("keyup", e => this.keys.delete(e.code));
     canvas.style.touchAction = "none";
     const stick = this.hud?.stick;
@@ -270,7 +310,12 @@ export class Engine {
       if (e.pointerType === "touch" && e.clientX < innerWidth * 0.45 && !this.joy.active) {
         this.joy.active = true; this.joy.id = e.pointerId; this.joy.ox = e.clientX; this.joy.oy = e.clientY;
         if (stick) { stick.hidden = false; stick.style.left = (e.clientX - 55) + "px"; stick.style.top = (e.clientY - 55) + "px"; }
-      } else { this.look.id = e.pointerId; this.look.lx = e.clientX; this.look.ly = e.clientY; }
+      } else {
+        const now = performance.now();
+        if (now - (this.look.lastTap || 0) < 350) this.resetLook();
+        this.look.lastTap = now;
+        this.look.id = e.pointerId; this.look.lx = e.clientX; this.look.ly = e.clientY;
+      }
     });
     canvas.addEventListener("pointermove", e => {
       if (this.joy.active && e.pointerId === this.joy.id) {
@@ -280,8 +325,8 @@ export class Engine {
         const knob = stick?.querySelector(".terra-stick-knob");
         if (knob) knob.style.transform = `translate(${dx * 34}px, ${dy * 34}px)`;
       } else if (e.pointerId === this.look.id) {
-        this.camYaw -= (e.clientX - this.look.lx) * 0.0052;
-        this.camPitch = THREE.MathUtils.clamp(this.camPitch + (e.clientY - this.look.ly) * 0.004, -0.12, 1.15);
+        this.camYaw -= (e.clientX - this.look.lx) * 0.0052; this.lookTimer = 3.5; // free-look hold
+        this.pitchOffset = THREE.MathUtils.clamp((this.pitchOffset || 0) + (e.clientY - this.look.ly) * 0.004, -0.55, 0.85); // manual look up/down, eases back
         this.look.lx = e.clientX; this.look.ly = e.clientY;
       }
     });
@@ -296,54 +341,133 @@ export class Engine {
     this.camDist = 11;
   }
 
+  _nearby(hash, x, z) {
+    const out = [], cx = Math.floor(x / this._cell), cz = Math.floor(z / this._cell);
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+      const list = hash.get((cx + i) + "," + (cz + j)); if (list) out.push(...list);
+    }
+    return out;
+  }
+  _collide() {
+    const p = this.player, pr = 0.45;
+    p.colliding = false;
+    for (const c of this._nearby(this._colHash, p.pos.x, p.pos.z)) {
+      const dx = p.pos.x - c.x, dz = p.pos.z - c.z, rr = c.r + pr;
+      const d2 = dx * dx + dz * dz;
+      if (d2 < rr * rr && d2 > 0.0001) {
+        const d = Math.sqrt(d2);
+        p.pos.x = c.x + dx / d * rr; p.pos.z = c.z + dz / d * rr; // slide around
+        p.colliding = true;
+      }
+    }
+    p.softSlow = this._nearby(this._softHash, p.pos.x, p.pos.z)
+      .some(c => Math.hypot(p.pos.x - c.x, p.pos.z - c.z) < c.r);
+  }
+
+  resetLook() { this.lookTimer = 0; this.pitchOffset = 0; this._resettingLook = true; }
+
   _snapPlayerToGround() {
+    // No walking on water (Dec 28 playtest): feet follow terrain under
+    // water (wade, water rises knees->waist); deeper than waist = swim,
+    // body prone at surface with head above.
     const p = this.player;
-    p.pos.y = Math.max(this.heightfield.heightAt(p.pos.x, p.pos.z), this.heightfield.waterLevel - 0.9);
+    const h = this.heightfield.heightAt(p.pos.x, p.pos.z);
+    p.waterDepth = Math.max(0, this.heightfield.waterLevel - h);
+    p.water = waterMode(p.waterDepth);
+    p.pos.y = p.water === "swim" ? this.heightfield.waterLevel - 0.38 : h;
     p.group.position.copy(p.pos);
+    p.group.rotation.x = p.water === "swim" ? 1.05 : 0; // head toward movement
   }
 
   _updatePlayer(dt) {
+    // Third-person tank controls (Akito playtest, Dec 28 2026): character
+    // always faces away from camera; Left/Right (A/D, joystick x) TURN the
+    // character and the camera follows behind; W/Up (joystick up) moves
+    // forward in facing direction; S/Down steps back, still facing forward.
     const p = this.player, k = this.keys;
-    let ix = this.joy.x, iz = -this.joy.y;
-    if (k.has("KeyW") || k.has("ArrowUp")) iz += 1;
-    if (k.has("KeyS") || k.has("ArrowDown")) iz -= 1;
-    if (k.has("KeyA") || k.has("ArrowLeft")) ix -= 1;
-    if (k.has("KeyD") || k.has("ArrowRight")) ix += 1;
-    const mag = Math.min(1, Math.hypot(ix, iz));
-    const run = k.has("ShiftLeft") || k.has("ShiftRight") || mag > 0.92;
-    const inWater = p.pos.y < this.heightfield.waterLevel - 0.25;
-    const maxSpeed = p.crouch ? 2.0 : inWater ? 2.6 : run ? 8.5 : 4.6;
-    if (mag > 0.05) {
-      const ang = Math.atan2(ix, iz) + this.camYaw + Math.PI;
-      // desired heading in world space (0 = facing -z... heading measured atan2(x,z) style below)
-      const target = Math.atan2(Math.sin(ang), Math.cos(ang));
-      let d = target - p.heading;
-      while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
-      p.heading += d * Math.min(1, dt * 10);
-      p.speed = lerp(p.speed, maxSpeed * mag, Math.min(1, dt * 6));
-    } else p.speed = lerp(p.speed, 0, Math.min(1, dt * 8));
+    let turn = this.joy.x;            // joystick right = turn right
+    let fwd = -this.joy.y;            // joystick up = forward
+    if (k.has("KeyW") || k.has("ArrowUp")) fwd += 1;
+    if (k.has("KeyS") || k.has("ArrowDown")) fwd -= 1;
+    if (k.has("KeyA") || k.has("ArrowLeft")) turn -= 1;
+    if (k.has("KeyD") || k.has("ArrowRight")) turn += 1;
+    turn = THREE.MathUtils.clamp(turn, -1, 1);
+    fwd = THREE.MathUtils.clamp(fwd, -1, 1);
+    const run = k.has("ShiftLeft") || k.has("ShiftRight") || fwd > 0.92;
+    const baseSpeed = p.crouch && p.water !== "swim" ? 2.0 : run ? 8.5 : 4.6;
+    const maxSpeed = baseSpeed * waterSpeedScale(p.waterDepth || 0) * (p.softSlow ? 0.72 : 1); // ferns/bushes rustle-slow
+    if (Math.abs(turn) > 0.04) p.heading = tankStep(p.heading, turn, dt, p.crouch ? 1.4 : 1.9);
+    // Slope ahead (signed by movement direction): climb slower, too steep
+    // blocks. No treadmill: blocked/clamped movement zeroes speed + anim.
+    const dir = fwd < 0 ? -1 : 1;
+    const aheadX = p.pos.x + Math.sin(p.heading) * dir * 2.2;
+    const aheadZ = p.pos.z + Math.cos(p.heading) * dir * 2.2;
+    const grade = p.water === "swim" ? 0
+      : (this.heightfield.heightAt(aheadX, aheadZ) - this.heightfield.heightAt(p.pos.x, p.pos.z)) / 2.2;
+    p.grade = grade;
+    const slopeScale = slopeSpeedScale(grade);
+    const targetSpeed = (fwd >= 0 ? maxSpeed * fwd : maxSpeed * 0.55 * fwd) * slopeScale;
+    p.speed = lerp(p.speed, targetSpeed, Math.min(1, dt * (Math.abs(fwd) > 0.04 ? 6 : 8)));
+    if (Math.abs(p.speed) < 0.02 && Math.abs(fwd) <= 0.04) p.speed = 0;
+    const prevX = p.pos.x, prevZ = p.pos.z;
     p.pos.x += Math.sin(p.heading) * p.speed * dt;
     p.pos.z += Math.cos(p.heading) * p.speed * dt;
+    // Soft world boundary: badlands bluffs rise from edge>0.78 of half-size;
+    // hard clamp 30 m inside the 2x2 km terrain edge so the player can
+    // never walk off into void. Clamp = gentle stop, turn around to leave.
     const lim = this.heightfield.size / 2 - 30;
     p.pos.x = THREE.MathUtils.clamp(p.pos.x, -lim, lim);
     p.pos.z = THREE.MathUtils.clamp(p.pos.z, -lim, lim);
+    this._collide();
+    const moved = Math.hypot(p.pos.x - prevX, p.pos.z - prevZ);
+    p.blocked = Math.abs(fwd) > 0.04 && moved < Math.abs(p.speed) * dt * 0.25;
+    if (p.blocked) p.speed = lerp(p.speed, 0, Math.min(1, dt * 10));
     this._snapPlayerToGround();
     p.group.rotation.y = p.heading;
+    if (p.water !== "swim") p.group.rotation.x = THREE.MathUtils.clamp(Math.atan(grade) * 0.55, -0.35, 0.45); // lean into hill
     // Walk animation (procedural)
-    p.walkCycle += dt * (2.2 + p.speed * 1.35) * (p.speed > 0.15 ? 1 : 0);
-    const sw = Math.sin(p.walkCycle) * Math.min(0.65, p.speed * 0.11);
+    p.walkCycle += dt * (2.2 + Math.abs(p.speed) * 1.35) * (Math.abs(p.speed) > 0.15 && !p.blocked ? 1 : 0) * Math.sign(p.speed || 1);
+    const sw = Math.sin(p.walkCycle) * Math.min(0.65, Math.abs(p.speed) * 0.11);
     this.parts.legL.rotation.x = sw; this.parts.legR.rotation.x = -sw;
     this.parts.armL.rotation.x = -sw * 0.8; this.parts.armR.rotation.x = sw * 0.8;
-    p.group.position.y += Math.abs(Math.sin(p.walkCycle)) * 0.07 * Math.min(1, p.speed / 4);
-    p.group.scale.y = p.crouch ? 0.78 : 1;
-    // Camera follow
-    const dist = this.camDist || 11;
-    const cx = p.pos.x + Math.sin(this.camYaw) * Math.cos(this.camPitch) * dist;
-    const cz = p.pos.z + Math.cos(this.camYaw) * Math.cos(this.camPitch) * dist;
-    const cy = Math.max(p.pos.y + 2.2 + Math.sin(this.camPitch) * dist,
+    p.group.position.y += p.water === "swim"
+      ? Math.sin(p.walkCycle * 0.7) * 0.06
+      : Math.abs(Math.sin(p.walkCycle)) * 0.07 * Math.min(1, Math.abs(p.speed) / 4);
+    p.group.scale.y = p.crouch && p.water !== "swim" ? 0.78 : 1;
+    // Free-look (head turn): drag / Q,E (or , .) look left/right,
+    // R,F (or PgUp/PgDn) look up/down — independent of movement facing.
+    // Holds ~3.5s after last look input, then eases back behind character.
+    // V / Home / double-tap resets immediately.
+    let lookTurn = 0, lookPitch = 0;
+    if (k.has("KeyQ") || k.has("Comma")) lookTurn += 1;   // look left
+    if (k.has("KeyE") || k.has("Period")) lookTurn -= 1;  // look right
+    if (k.has("KeyR") || k.has("PageUp")) lookPitch -= 1; // look up
+    if (k.has("KeyF") || k.has("PageDown")) lookPitch += 1; // look down
+    if (lookTurn || lookPitch) {
+      this.camYaw += lookTurn * 1.7 * dt;
+      this.pitchOffset = THREE.MathUtils.clamp((this.pitchOffset || 0) + lookPitch * 1.1 * dt, -0.55, 0.85);
+      this.lookTimer = 3.5; this._resettingLook = false;
+    }
+    if (this.lookTimer > 0) this.lookTimer -= dt;
+    const active = Math.abs(turn) > 0.04 || Math.abs(fwd) > 0.04;
+    if ((active || this._resettingLook) && this.look.id == null && this.lookTimer <= 0) {
+      this.camYaw = angleLerp(this.camYaw, p.heading + Math.PI, dt * (this._resettingLook ? 7 : 2.2));
+      if (Math.abs(((this.camYaw - p.heading - Math.PI + Math.PI * 3) % (Math.PI * 2)) - Math.PI) < 0.02) this._resettingLook = false;
+    }
+    // Camera follow. Pitch follows terrain slope (look up uphill, down
+    // downhill) smoothly; manual drag pitch eases back while moving.
+    if ((active || this._resettingLook) && this.look.id == null && this.lookTimer <= 0) this.pitchOffset = lerp(this.pitchOffset || 0, 0, Math.min(1, dt * 1.2));
+    const slopePitch = Math.atan(p.grade || 0) * 0.5;
+    this._effPitch = lerp(this._effPitch ?? this.camPitch,
+      THREE.MathUtils.clamp(this.camPitch + (this.pitchOffset || 0) - slopePitch, -0.25, 1.15),
+      Math.min(1, dt * 3.5));
+    const dist = this.camDist || 11, ep = this._effPitch;
+    const cx = p.pos.x + Math.sin(this.camYaw) * Math.cos(ep) * dist;
+    const cz = p.pos.z + Math.cos(this.camYaw) * Math.cos(ep) * dist;
+    const cy = Math.max(p.pos.y + 2.2 + Math.sin(ep) * dist,
       this.heightfield.heightAt(cx, cz) + 1.2);
     this.camera.position.lerp(new THREE.Vector3(cx, cy, cz), Math.min(1, dt * 7));
-    this.camera.lookAt(p.pos.x, p.pos.y + 2.0, p.pos.z);
+    this.camera.lookAt(p.pos.x, p.pos.y + 2.0 + Math.tan(slopePitch) * dist * 0.55, p.pos.z);
     this.sky.position.copy(this.camera.position);
   }
 
@@ -354,7 +478,7 @@ export class Engine {
     this.skyMat.uniforms.hor.value.copy(sky.hor);
     this.scene.fog.color.copy(sky.fog);
     this.scene.fog.near = elevation < -0.05 ? 90 : 180;
-    this.scene.fog.far = elevation < -0.05 ? 620 : 1150;
+    this.scene.fog.far = elevation < -0.05 ? 780 : 1150;
     const p = this.player.pos;
     const sunDir = new THREE.Vector3(Math.cos(azimuth) * 0.85, Math.max(elevation, -0.4), Math.sin(azimuth) * 0.55).normalize();
     this.sun.position.copy(p).addScaledVector(sunDir, 320);
@@ -362,9 +486,9 @@ export class Engine {
     this.sun.color.copy(sky.sun); this.sun.intensity = sky.si;
     this.sun.castShadow = elevation > 0.02;
     this.hemi.color.copy(sky.hor); this.hemi.intensity = sky.hi;
-    this.moon.intensity = elevation < -0.08 ? 0.5 : 0;
+    this.moon.intensity = elevation < -0.08 ? 1.4 : elevation < 0.05 ? 0.45 : 0; // blue-silver moonlight
     this.moon.position.set(p.x - sunDir.x * 300, p.y + 260, p.z - sunDir.z * 300);
-    this.starMat.opacity = THREE.MathUtils.clamp((-elevation - 0.04) * 3.2, 0, 0.95);
+    this.starMat.opacity = THREE.MathUtils.clamp((-elevation - 0.02) * 3.4, 0, 1);
     const c = this.camera.position;
     this.sunBall.position.copy(c).addScaledVector(sunDir, 2200);
     this.sunBall.visible = elevation > -0.12;
@@ -401,7 +525,10 @@ export class Engine {
     const info = this.renderer.info;
     return { drawCalls: info.render.calls, triangles: info.render.triangles, fps: this.fps,
       phase: this.clock.phase, time: formatTime(this.clock.time), day: this.clock.day,
-      player: { x: +this.player.pos.x.toFixed(1), y: +this.player.pos.y.toFixed(1), z: +this.player.pos.z.toFixed(1) },
+      player: { x: +this.player.pos.x.toFixed(1), y: +this.player.pos.y.toFixed(1), z: +this.player.pos.z.toFixed(1),
+        heading: +this.player.heading.toFixed(3), speed: +this.player.speed.toFixed(2),
+        water: this.player.water, waterDepth: +(this.player.waterDepth || 0).toFixed(2), grade: +(this.player.grade || 0).toFixed(2), blocked: !!this.player.blocked },
+      camYaw: +this.camYaw.toFixed(3),
       biome: this.heightfield.biomeAt(this.player.pos.x, this.player.pos.z), vegetation: this.vegCounts };
   }
 }

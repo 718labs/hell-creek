@@ -1,5 +1,5 @@
 // Hell Creek service worker — cache-first assets, network-first navigation.
-const VERSION = "20261228-hc00001";
+const VERSION = "20261228-hc00002";
 const CACHE = "hell-creek-" + VERSION;
 const ASSETS = [
   ".", "index.html", "src/style.css?v=" + VERSION, "src/main.js?v=" + VERSION,
@@ -7,6 +7,7 @@ const ASSETS = [
   "vendor/three.module.min.js",
   "vendor/terra/engine-core/index.js", "vendor/terra/engine-core/engine.js",
   "vendor/terra/engine-core/clock.js", "vendor/terra/engine-core/terrain.js",
+  "vendor/terra/engine-core/controls.js",
   "vendor/terra/engine-state/index.js", "vendor/terra/engine-ui/index.js",
   "vendor/terra/engine-entities/index.js", "vendor/terra/plugin-naturalist/index.js",
   "icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png", "favicon-32.png",

@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="src/style.css?v=20261228-hc00001">
+<link rel="stylesheet" href="src/style.css?v=20261228-hc00002">
 <script type="importmap">
 {"imports": {
   "three": "./vendor/three.module.min.js",
@@ -30,7 +30,7 @@
 <header class="title-card" id="titleCard">
   <h1>Hell Creek</h1>
   <p class="sub">68 million years ago · a naturalist's journal</p>
-  <p class="how">Walk with <b>WASD</b> or the left thumbstick. Drag to look around.
+  <p class="how"><b>W</b>/↑ walks forward, <b>A</b>/<b>D</b> or ←/→ turn, <b>S</b>/↓ steps back — or use the left thumbstick (push up to walk, left/right to turn). Drag to look around freely while walking (or <b>Q</b>/<b>E</b> look left/right, <b>R</b>/<b>F</b> up/down, <b>V</b> or double-tap resets behind you); the view eases back on its own after a few seconds.
   <b>Shift</b> runs, <b>C</b> crouches, scroll zooms. The valley keeps its own time —
   dawn, noon, dusk and night each change what you'll find.</p>
   <button id="beginBtn" type="button">Step into the valley</button>
@@ -52,8 +52,8 @@
     if (!document.getElementById("titleCard")) location.search = "";
   });
   if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
-    navigator.serviceWorker.register("sw.js?v=20261228-hc00001").catch(() => {});
+    navigator.serviceWorker.register("sw.js?v=20261228-hc00002").catch(() => {});
 </script>
-<script type="module" src="src/main.js?v=20261228-hc00001"></script>
+<script type="module" src="src/main.js?v=20261228-hc00002"></script>
 </body>
 </html>
