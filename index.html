@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Hell Creek — A Naturalist's Journal</title>
+<meta name="description" content="Explore a Late Cretaceous river valley 68 million years ago. Walk, observe, and keep a field journal. Built on Terra Engine.">
+<meta name="theme-color" content="#1d3320">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="src/style.css?v=20261228-hc00001">
+<script type="importmap">
+{"imports": {
+  "three": "./vendor/three.module.min.js",
+  "@terra/engine-core": "./vendor/terra/engine-core/index.js",
+  "@terra/engine-state": "./vendor/terra/engine-state/index.js",
+  "@terra/engine-ui": "./vendor/terra/engine-ui/index.js",
+  "@terra/engine-entities": "./vendor/terra/engine-entities/index.js",
+  "@terra/plugin-naturalist": "./vendor/terra/plugin-naturalist/index.js"
+}}
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="ui"></div>
+<header class="title-card" id="titleCard">
+  <h1>Hell Creek</h1>
+  <p class="sub">68 million years ago · a naturalist's journal</p>
+  <p class="how">Walk with <b>WASD</b> or the left thumbstick. Drag to look around.
+  <b>Shift</b> runs, <b>C</b> crouches, scroll zooms. The valley keeps its own time —
+  dawn, noon, dusk and night each change what you'll find.</p>
+  <button id="beginBtn" type="button">Step into the valley</button>
+  <details class="install">
+    <summary>Install on your phone</summary>
+    <p><b>Android:</b> tap the browser menu (⋮), then “Install app” or “Add to Home screen.”</p>
+    <p><b>iPhone/iPad:</b> in Safari tap Share, then “Add to Home Screen.”</p>
+    <p><b>Desktop:</b> use the install icon in the Chrome/Edge address bar.</p>
+    <p>Installed, Hell Creek plays full-screen and offline. Your journal and progress stay on your device.</p>
+  </details>
+  <p class="staging">Terra Engine Phase 0 staging build — terrain, sky, day cycle. Dinosaurs arrive in Phase 1.</p>
+</header>
+<button id="helpBtn" type="button" aria-label="Help">?</button>
+<script>
+  const card = document.getElementById("titleCard");
+  if (new URLSearchParams(location.search).has("notitle")) card.remove();
+  document.getElementById("beginBtn")?.addEventListener("click", () => card.remove());
+  document.getElementById("helpBtn").addEventListener("click", () => {
+    if (!document.getElementById("titleCard")) location.search = "";
+  });
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
+    navigator.serviceWorker.register("sw.js?v=20261228-hc00001").catch(() => {});
+</script>
+<script type="module" src="src/main.js?v=20261228-hc00001"></script>
+</body>
+</html>
