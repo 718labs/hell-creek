@@ -147,7 +147,7 @@
   2048
  ],
  "spawn": {
-  "heading": 200,
+  "heading": 153,
   "x": -120,
   "z": 420
  },
@@ -352,7 +352,7 @@
   {
    "id": "binoculars",
    "name": "Binoculars",
-   "icon": "\u25c9\u25c9",
+   "icon": "◉◉",
    "key": "KeyB",
    "slot": "eyes",
    "description": "Scout distance and danger. B toggles the zoom view."
@@ -360,7 +360,7 @@
   {
    "id": "camera",
    "name": "Camera",
-   "icon": "\u25a3",
+   "icon": "▣",
    "key": "KeyP",
    "slot": "chest",
    "description": "Photograph what you find. P captures to your journal."
@@ -368,7 +368,7 @@
   {
    "id": "lamp",
    "name": "Field Lamp",
-   "icon": "\u2726",
+   "icon": "✦",
    "key": "KeyL",
    "slot": "hand",
    "description": "Warm light for caves and night. L toggles."
@@ -376,7 +376,7 @@
   {
    "id": "journal",
    "name": "Journal",
-   "icon": "\u25a4",
+   "icon": "▤",
    "key": "KeyJ",
    "slot": "belt",
    "description": "Notes and photographs. J opens. Dictation later."
@@ -385,6 +385,7 @@
  "fauna": [
   {
    "species": "triceratops",
+   "label": "Triceratops family group",
    "herd": [
     "adult",
     "adult",
@@ -398,20 +399,100 @@
    ],
    "homeRange": {
     "graze": [
-     60,
-     180
+     -60,
+     295
     ],
     "drink": [
-     190,
-     210
+     140,
+     255
     ],
     "rest": [
-     -40,
-     240
+     -130,
+     335
     ],
     "nest": [
-     0,
-     300
+     -15,
+     335
+    ]
+   }
+  },
+  {
+   "species": "triceratops",
+   "label": "Triceratops family group (east floodplain)",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "juvenile",
+    "baby",
+    "baby"
+   ],
+   "homeRange": {
+    "graze": [
+     650,
+     150
+    ],
+    "drink": [
+     365,
+     205
+    ],
+    "rest": [
+     560,
+     260
+    ],
+    "nest": [
+     620,
+     90
+    ]
+   }
+  },
+  {
+   "species": "triceratops",
+   "label": "Solitary Triceratops (Heron Pond)",
+   "herd": [
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     -400,
+     70
+    ],
+    "drink": [
+     -440,
+     150
+    ],
+    "rest": [
+     -500,
+     30
+    ],
+    "nest": [
+     -400,
+     70
+    ]
+   }
+  },
+  {
+   "species": "triceratops",
+   "label": "Solitary Triceratops (Mirror Lake)",
+   "herd": [
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     360,
+     -80
+    ],
+    "drink": [
+     450,
+     -125
+    ],
+    "rest": [
+     300,
+     -180
+    ],
+    "nest": [
+     360,
+     -80
     ]
    }
   }

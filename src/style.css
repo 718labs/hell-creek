@@ -221,3 +221,36 @@ html, body { height: 100%; overflow: hidden; background: #101c12;
   .title-card { padding: 16px 20px 12px; } .title-card h1 { font-size: 32px; }
   .title-card .how { font-size: 13.5px; line-height: 1.4; }
 }
+
+/* --- Field map (Dec 28 playtest) --- */
+.terra-map-btn { position: absolute; right: 12px; top: calc(64px + env(safe-area-inset-top));
+  z-index: 12; pointer-events: auto; min-height: 44px; padding: 10px 16px; border-radius: 999px;
+  border: 2px solid #e8b34b; background: rgba(42,30,8,.88); color: #ffe9bd;
+  font: inherit; font-size: 15px; font-weight: 900; cursor: pointer; backdrop-filter: blur(6px);
+  animation: terra-map-pulse 2.4s ease-in-out 3; }
+.terra-map-btn.on { background: rgba(120,78,20,.95); }
+@keyframes terra-map-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(232,179,75,0); }
+  50% { box-shadow: 0 0 0 7px rgba(232,179,75,.35); } }
+.terra-help-btn { top: calc(116px + env(safe-area-inset-top)); }
+.terra-map { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  z-index: 28; pointer-events: auto; width: min(620px, calc(100vw - 20px));
+  max-height: calc(100dvh - 16px); overflow: auto;
+  background: rgba(18,30,20,.97); border: 1px solid rgba(232,179,75,.55); border-radius: 20px;
+  padding: 14px 16px 12px; box-shadow: 0 24px 60px rgba(0,0,0,.65); }
+.terra-map h2 { font-size: 22px; color: #f6e7bd; margin-bottom: 8px; }
+.terra-map .terra-view-close { top: 10px; right: 10px; min-width: 84px; min-height: 46px; font-size: 14px; padding: 10px 14px; }
+.terra-map-wrap { display: grid; place-items: center; }
+.terra-map-canvas { width: min(520px, calc(100vw - 52px), 58dvh); aspect-ratio: 1;
+  border-radius: 14px; border: 1px solid rgba(243,236,217,.35); }
+.terra-map-hint, .terra-journal-hint { margin-top: 10px; font-size: 14px; line-height: 1.45;
+  background: rgba(232,179,75,.14); border: 1px solid rgba(232,179,75,.45);
+  border-radius: 12px; padding: 9px 12px; }
+.terra-journal-hint { margin: 0 0 12px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .terra-map-btn { top: calc(54px + env(safe-area-inset-top)); min-height: 40px; padding: 8px 13px; font-size: 13.5px; }
+  .terra-help-btn { top: calc(100px + env(safe-area-inset-top)); }
+  .terra-map { width: min(760px, calc(100vw - 16px)); padding: 10px 14px 8px; }
+  .terra-map-canvas { width: min(470px, 70dvh); }
+  .terra-map h2 { font-size: 18px; margin-bottom: 4px; }
+  .terra-map-hint { font-size: 12.5px; margin-top: 6px; padding: 7px 10px; }
+}
