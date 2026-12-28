@@ -1,15 +1,15 @@
 // Hell Creek service worker — cache-first assets, network-first navigation.
-const VERSION = "20261228-hc00015";
+const VERSION = "20261228-hc00016";
 const CACHE = "hell-creek-" + VERSION;
 const ASSETS = [
   ".", "index.html", "src/style.css?v=" + VERSION, "src/main.js?v=" + VERSION,
   "world/world.json", "manifest.webmanifest",
-  "vendor/three.module.min.js",
-  "vendor/terra/engine-core/index.js", "vendor/terra/engine-core/engine.js",
+  "vendor/three.module.min.js?v=" + VERSION,
+  "vendor/terra/engine-core/index.js?v=" + VERSION, "vendor/terra/engine-core/engine.js",
   "vendor/terra/engine-core/clock.js", "vendor/terra/engine-core/terrain.js",
   "vendor/terra/engine-core/controls.js", "vendor/terra/engine-core/audio.js",
-  "vendor/terra/engine-state/index.js", "vendor/terra/engine-ui/index.js",
-  "vendor/terra/engine-entities/index.js", "vendor/terra/plugin-naturalist/index.js",
+  "vendor/terra/engine-state/index.js?v=" + VERSION, "vendor/terra/engine-ui/index.js?v=" + VERSION,
+  "vendor/terra/engine-entities/index.js?v=" + VERSION, "vendor/terra/plugin-naturalist/index.js?v=" + VERSION,
   "icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png", "favicon-32.png",
 ];
 self.addEventListener("install", e => {

@@ -12,15 +12,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="src/style.css?v=20261228-hc00015">
+<link rel="stylesheet" href="src/style.css?v=20261228-hc00016">
 <script type="importmap">
 {"imports": {
-  "three": "./vendor/three.module.min.js",
-  "@terra/engine-core": "./vendor/terra/engine-core/index.js",
-  "@terra/engine-state": "./vendor/terra/engine-state/index.js",
-  "@terra/engine-ui": "./vendor/terra/engine-ui/index.js",
-  "@terra/engine-entities": "./vendor/terra/engine-entities/index.js",
-  "@terra/plugin-naturalist": "./vendor/terra/plugin-naturalist/index.js"
+  "three": "./vendor/three.module.min.js?v=20261228-hc00016",
+  "@terra/engine-core": "./vendor/terra/engine-core/index.js?v=20261228-hc00016",
+  "@terra/engine-state": "./vendor/terra/engine-state/index.js?v=20261228-hc00016",
+  "@terra/engine-ui": "./vendor/terra/engine-ui/index.js?v=20261228-hc00016",
+  "@terra/engine-entities": "./vendor/terra/engine-entities/index.js?v=20261228-hc00016",
+  "@terra/plugin-naturalist": "./vendor/terra/plugin-naturalist/index.js?v=20261228-hc00016"
 }}
 </script>
 </head>
@@ -52,6 +52,69 @@
   </details>
   <p class="staging">18 species · 3×3 km valley · no combat, no death — just you, your journal, and the last dinosaurs.</p>
 </header>
+
+<div id="bootStatus" role="status" style="position:fixed;left:12px;bottom:12px;z-index:9998;background:rgba(20,26,18,.92);color:#f3ecd9;border:1px solid rgba(232,179,75,.6);border-radius:12px;padding:10px 14px;font:600 14px/1.45 system-ui;max-width:min(520px,calc(100vw - 24px))">Loading Hell Creek…</div>
+<script>
+  // Boot watchdog + sound unlock independent of world load (Moto G Play:
+  // HUD over white, then a dead sound tap after killing Chrome). This
+  // runs before the module graph, so it survives module/WebGL failure.
+  (() => {
+    const el = document.getElementById("bootStatus");
+    let step = "starting", done = false, errText = "";
+    const code = () => ["HC-BOOT", step, errText,
+      "ua=" + navigator.userAgent, "mem=" + (navigator.deviceMemory || "?"),
+      "cores=" + (navigator.hardwareConcurrency || "?"),
+      "dpr=" + devicePixelRatio, "sw=" + (navigator.serviceWorker?.controller ? "controlled" : "none"),
+      "quality=" + (localStorage.getItem("terra-quality") || "auto")].join(" | ");
+    window.__boot = (s, err) => {
+      step = s;
+      if (s === "ready") { done = true; el.hidden = true; return; }
+      if (s === "error") { errText = String(err?.message || err || "unknown"); showDiag(); return; }
+      el.hidden = false; el.textContent = "Loading Hell Creek — " + s + "…";
+    };
+    function showDiag() {
+      el.hidden = false;
+      el.innerHTML = "<b>Hell Creek could not start on this device.</b><br>" +
+        "The world did not load (" + step + (errText ? ": " + errText : "") + "). " +
+        "Try safer graphics, or clear the cached copy and reload.<br>" +
+        '<button id="bootSafer" type="button">Reload with safer graphics</button> ' +
+        '<button id="bootClear" type="button">Clear cache &amp; reload</button> ' +
+        '<button id="bootCopy" type="button">Copy diagnostic code</button>' +
+        '<div style="font-size:11px;opacity:.75;word-break:break-all;margin-top:6px">' + code() + "</div>";
+      document.getElementById("bootSafer").onclick = () => {
+        try { localStorage.setItem("terra-quality", "low"); } catch {}
+        location.href = location.pathname + "?quality=low";
+      };
+      document.getElementById("bootClear").onclick = async () => {
+        try {
+          for (const r of await navigator.serviceWorker?.getRegistrations?.() || []) await r.unregister();
+          for (const k of await caches.keys()) await caches.delete(k);
+        } catch {}
+        location.href = location.pathname + "?quality=low&fresh=" + Date.now();
+      };
+      document.getElementById("bootCopy").onclick = e => {
+        navigator.clipboard?.writeText(code()).catch(() => {});
+        e.target.textContent = "Copied";
+      };
+    }
+    addEventListener("error", e => { if (!done) { errText = e.message || "script error"; } });
+    addEventListener("unhandledrejection", e => { if (!done) { errText = String(e.reason?.message || e.reason || "load failed"); showDiag(); } });
+    setTimeout(() => { if (!done && !window.__terra) showDiag(); }, 35000);
+    // Sound unlock before/independent of engine: create+resume the
+    // context inside the tap; the engine adopts it when it boots.
+    addEventListener("click", e => {
+      if (window.__terra) return;
+      if (!e.target.closest?.(".terra-audio-banner,.terra-mute-btn")) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        window.__preAudioCtx = window.__preAudioCtx || new AC();
+        window.__preAudioCtx.resume();
+        const b = document.querySelector(".terra-audio-banner");
+        if (b) b.textContent = "🔊 Sound ready — valley still loading…";
+      } catch {}
+    }, true);
+  })();
+</script>
 <script>
   const card = document.getElementById("titleCard");
   if (new URLSearchParams(location.search).has("notitle")) card.remove();
@@ -71,9 +134,16 @@
   document.getElementById("customizeBtn")?.addEventListener("click", () => {
     card.remove(); lockLandscape(); window.__terra?.openCustomizer?.();
   });
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
-    navigator.serviceWorker.register("sw.js?v=20261228-hc00015").catch(() => {});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    let swReloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (swReloaded || !window.__terra) return; // first install: no reload loop
+      swReloaded = true; location.reload();
+    });
+    navigator.serviceWorker.register("sw.js?v=20261228-hc00016")
+      .then(r => r.update()).catch(() => {});
+  }
 </script>
-<script type="module" src="src/main.js?v=20261228-hc00015"></script>
+<script type="module" src="src/main.js?v=20261228-hc00016"></script>
 </body>
 </html>
