@@ -90,3 +90,134 @@ html, body { height: 100%; overflow: hidden; background: #101c12;
 .terra-binoc { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle at 42% 50%, transparent 26vmin, rgba(0,0,0,.92) 27vmin),
               radial-gradient(circle at 58% 50%, transparent 26vmin, rgba(0,0,0,.92) 27vmin); }
+
+/* --- Clarity pass (Dec 28 playtest): every mode shows how to exit --- */
+.terra-hotbar { z-index: 12; } /* gear stays visible/tappable over view overlays */
+.terra-slot { width: 64px; height: 58px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1px; padding: 4px 2px; }
+.terra-slot-label { font-size: 10.5px; font-weight: 800; line-height: 1; }
+.terra-inv-btn { z-index: 12; min-height: 48px; }
+.terra-help-btn { position: absolute; right: 12px; top: calc(64px + env(safe-area-inset-top));
+  width: 44px; height: 44px; border-radius: 50%; z-index: 12; pointer-events: auto;
+  border: 1px solid rgba(243,236,217,.45); background: rgba(16,28,18,.72); color: #f3ecd9;
+  font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; backdrop-filter: blur(6px); }
+.terra-view-close { position: absolute; top: calc(12px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right)); z-index: 20; pointer-events: auto;
+  min-width: 96px; min-height: 52px; padding: 12px 18px; border-radius: 999px;
+  border: 2px solid #e8b34b; background: rgba(42,30,8,.92); color: #ffe9bd;
+  font: inherit; font-size: 16px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 6px 24px rgba(0,0,0,.55); }
+.terra-view-close:active { transform: scale(.96); }
+.terra-panel .terra-view-close, .terra-controls .terra-view-close {
+  top: 12px; right: 12px; min-width: 84px; min-height: 46px; font-size: 14px; padding: 10px 14px; }
+.terra-view-hint { position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: calc(84px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 24px);
+  text-align: center; background: rgba(16,28,18,.85); border: 1px solid rgba(232,179,75,.6);
+  border-radius: 14px; padding: 9px 14px; font-size: 13.5px; font-weight: 700; line-height: 1.35;
+  pointer-events: none; }
+.terra-binoc { z-index: 8; }
+.terra-camera-view { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.terra-cam-frame { position: absolute; inset: calc(18px + env(safe-area-inset-top)) 18px
+  calc(150px + env(safe-area-inset-bottom)); border: 2px solid rgba(243,236,217,.55);
+  border-radius: 18px; box-shadow: inset 0 0 0 999px rgba(0,0,0,.18); }
+.terra-shutter { position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: calc(140px + env(safe-area-inset-bottom)); z-index: 20; pointer-events: auto;
+  min-width: 120px; min-height: 56px; border-radius: 999px; border: 2px solid #f3ecd9;
+  background: rgba(16,28,18,.88); color: #f3ecd9; font: inherit; font-size: 17px;
+  font-weight: 900; cursor: pointer; }
+.terra-shutter:active { transform: translateX(-50%) scale(.95); background: rgba(120,78,20,.9); }
+.terra-backdrop { position: absolute; inset: 0; z-index: 7; pointer-events: auto;
+  background: rgba(6,12,7,.45); }
+.terra-panel { z-index: 15; padding-top: 64px; }
+.terra-controls { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow: auto;
+  background: rgba(18,30,20,.96); border: 1px solid rgba(232,179,75,.5); border-radius: 20px;
+  padding: 64px 22px 20px; pointer-events: auto; z-index: 30; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+.terra-controls h2 { font-size: 24px; color: #f6e7bd; margin-bottom: 10px; }
+.terra-controls-list { list-style: none; display: grid; gap: 10px; font-size: 15px; line-height: 1.45; }
+.terra-controls-list b { color: #ffe9bd; }
+.terra-controls-ok { width: 100%; min-height: 54px; font-size: 16px; }
+.terra-verb { max-width: calc(100vw - 24px); text-align: center; z-index: 11; }
+@media (max-width: 430px) {
+  .terra-slot { width: 60px; }
+  .terra-hotbar { gap: 6px; }
+  .terra-actions { bottom: calc(150px + env(safe-area-inset-bottom)); }
+}
+
+/* --- State chip + customizer (Dec 28) --- */
+.terra-state { position: absolute; left: 50%; transform: translateX(-50%);
+  top: calc(56px + env(safe-area-inset-top)); z-index: 11; pointer-events: none;
+  background: rgba(120,78,20,.88); border: 1px solid #e8b34b; color: #ffe9bd;
+  border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 800;
+  max-width: calc(100vw - 24px); text-align: center; }
+.terra-act.on, .terra-lamp.on { outline: 2px solid #e8b34b; }
+.terra-cust-stage { position: absolute; inset: 0 0 46dvh 0; z-index: 14; pointer-events: auto;
+  touch-action: none; cursor: grab; }
+.terra-cust-hint { bottom: 12px; }
+.terra-customizer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 16;
+  max-height: 52dvh; overflow: auto; pointer-events: auto;
+  background: rgba(18,30,20,.96); border-top: 1px solid rgba(232,179,75,.5);
+  border-radius: 22px 22px 0 0; padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+  box-shadow: 0 -18px 50px rgba(0,0,0,.55); }
+.terra-cust-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.terra-cust-tab { flex: 0 0 auto; min-height: 44px; padding: 10px 14px; border-radius: 999px;
+  border: 1px solid rgba(243,236,217,.35); background: rgba(243,236,217,.06);
+  color: #f3ecd9; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.terra-cust-tab.on { background: rgba(120,78,20,.9); border-color: #e8b34b; color: #ffe9bd; }
+.terra-cust-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.terra-cust-opt { display: flex; align-items: center; gap: 8px; min-height: 52px;
+  padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(243,236,217,.3);
+  background: rgba(243,236,217,.06); color: #f3ecd9; font: inherit; font-size: 14px;
+  font-weight: 700; cursor: pointer; }
+.terra-cust-opt.on { border-color: #e8b34b; background: rgba(120,78,20,.75); color: #ffe9bd;
+  outline: 2px solid #e8b34b; }
+.terra-swatch { width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto;
+  border: 2px solid rgba(243,236,217,.6); }
+.terra-cust-actions { display: flex; gap: 10px; margin-top: 14px; }
+.terra-cust-cancel, .terra-cust-done { flex: 1; min-height: 56px; border-radius: 999px;
+  font: inherit; font-size: 16px; font-weight: 900; cursor: pointer; }
+.terra-cust-cancel { background: transparent; border: 1px solid rgba(243,236,217,.5); color: #f3ecd9; }
+.terra-cust-done { background: #e8b34b; border: 0; color: #2a1e08; }
+.terra-customize-open { width: 100%; min-height: 52px; font-size: 15px; }
+#customizeBtn { margin: 6px 0 0; background: transparent; color: #ffe9bd;
+  border: 1px solid rgba(232,179,75,.6); cursor: pointer; font: inherit; font-weight: 800;
+  font-size: 15px; padding: 12px 22px; border-radius: 999px; }
+.terra-controls-ok { position: sticky; bottom: 0; margin-top: 14px;
+  box-shadow: 0 -10px 24px rgba(18,30,20,.9); }
+.terra-controls { display: flex; flex-direction: column; overflow: hidden; }
+.terra-controls-scroll { overflow-y: auto; min-height: 0; padding-right: 2px; }
+.terra-controls-ok { position: static; flex: 0 0 auto; }
+.terra-customize-open { flex: 0 0 auto; margin-top: 10px; }
+[hidden] { display: none !important; } /* flex panels must not override hidden */
+
+/* Landscape-first on phones (Dec 28): portrait gets a rotate prompt. */
+#rotateOverlay { display: none; }
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotateOverlay { position: fixed; inset: 0; z-index: 50; display: flex;
+    flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: #101c12; color: #f3ecd9; text-align: center; padding: 24px; }
+  #rotateOverlay .rotate-icon { font-size: 64px; color: #e8b34b;
+    animation: terra-rotate-hint 1.6s ease-in-out infinite; }
+  #rotateOverlay p { font-size: 24px; font-weight: 900; line-height: 1.35; }
+  #rotateOverlay span { font-size: 16px; font-weight: 600; opacity: .8; }
+}
+@keyframes terra-rotate-hint { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(90deg); } }
+/* Short landscape screens: compact HUD, corners clear of thumbs. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .terra-slot { width: 56px; height: 50px; }
+  .terra-hotbar { bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .terra-inv-btn { bottom: calc(8px + env(safe-area-inset-bottom)); min-height: 44px; }
+  .terra-actions { bottom: calc(96px + env(safe-area-inset-bottom)); gap: 6px; }
+  .terra-act { padding: 8px 12px; min-width: 68px; }
+  .terra-lamp { bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .terra-view-hint { bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .terra-shutter { bottom: calc(112px + env(safe-area-inset-bottom)); }
+  .terra-clock { font-size: 12.5px; padding: 5px 11px; }
+  .terra-compass { width: 40px; height: 40px; }
+  .terra-help-btn { top: calc(54px + env(safe-area-inset-top)); width: 40px; height: 40px; }
+  .terra-customizer { max-height: 62dvh; }
+  .terra-cust-stage { inset: 0 0 38dvh 0; }
+  .title-card { padding: 16px 20px 12px; } .title-card h1 { font-size: 32px; }
+  .title-card .how { font-size: 13.5px; line-height: 1.4; }
+}

@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="src/style.css?v=20261228-hc00004">
+<link rel="stylesheet" href="src/style.css?v=20261228-hc00005">
 <script type="importmap">
 {"imports": {
   "three": "./vendor/three.module.min.js",
@@ -27,6 +27,8 @@
 <body>
 <canvas id="game"></canvas>
 <div id="ui"></div>
+<div id="rotateOverlay" role="alert"><div class="rotate-icon">⟳</div>
+<p>Rotate your phone<br><span>Hell Creek plays in landscape</span></p></div>
 <header class="title-card" id="titleCard">
   <h1>Hell Creek</h1>
   <p class="sub">68 million years ago · a naturalist's journal</p>
@@ -34,10 +36,11 @@
   Drag to orbit and tilt the camera freely (right side on touch), scroll or pinch to zoom,
   <b>V</b> or double-tap resets behind you. Left thumbstick moves on touch.
   <b>Shift</b> runs, <b>Space</b> jumps, <b>C</b> crouches, <b>L</b> lights your field lamp,
-  <b>E</b> interacts. Gear on the hotbar (1–4): <b>B</b> binoculars, <b>P</b> camera, <b>L</b> lamp, <b>J</b> journal, <b>I</b> inventory. Follow the creeks to Mirror Lake, wander the forest and open floodplain —
+  <b>E</b> interacts. Tap the labelled gear at the bottom (or <b>B</b> binoculars, <b>P</b> camera, <b>L</b> lamp, <b>J</b> journal, <b>I</b> inventory) — tap it again, tap ✕ Close, or press Esc to exit any view. Tap <b>?</b> any time for controls. Follow the creeks to Mirror Lake, wander the forest and open floodplain —
   and if you find the Bone Cave, you can walk straight in, but it is pitch dark without your lamp.
   The valley keeps its own time — dawn, noon, dusk and night each change what you'll find.</p>
-  <button id="beginBtn" type="button">Step into the valley</button>
+  <button id="beginBtn" type="button">Step into the valley</button><br>
+  <button id="customizeBtn" type="button">Customize your explorer</button>
   <details class="install">
     <summary>Install on your phone</summary>
     <p><b>Android:</b> tap the browser menu (⋮), then “Install app” or “Add to Home screen.”</p>
@@ -47,17 +50,17 @@
   </details>
   <p class="staging">Terra Engine staging build — river, creeks, lakes, forest, floodplain and the Bone Cave. Dinosaurs arrive in Phase 1.</p>
 </header>
-<button id="helpBtn" type="button" aria-label="Help">?</button>
 <script>
   const card = document.getElementById("titleCard");
   if (new URLSearchParams(location.search).has("notitle")) card.remove();
-  document.getElementById("beginBtn")?.addEventListener("click", () => card.remove());
-  document.getElementById("helpBtn").addEventListener("click", () => {
-    if (!document.getElementById("titleCard")) location.search = "";
+  const lockLandscape = () => { try { screen.orientation?.lock?.("landscape").catch(() => {}); } catch {} };
+  document.getElementById("beginBtn")?.addEventListener("click", () => { card.remove(); lockLandscape(); });
+  document.getElementById("customizeBtn")?.addEventListener("click", () => {
+    card.remove(); lockLandscape(); window.__terra?.openCustomizer?.();
   });
   if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
-    navigator.serviceWorker.register("sw.js?v=20261228-hc00004").catch(() => {});
+    navigator.serviceWorker.register("sw.js?v=20261228-hc00005").catch(() => {});
 </script>
-<script type="module" src="src/main.js?v=20261228-hc00004"></script>
+<script type="module" src="src/main.js?v=20261228-hc00005"></script>
 </body>
 </html>
