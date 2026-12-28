@@ -444,7 +444,7 @@
   {
    "id": "binoculars",
    "name": "Binoculars",
-   "icon": "◉◉",
+   "icon": "\u25c9\u25c9",
    "key": "KeyB",
    "slot": "eyes",
    "description": "Scout distance and danger. B toggles the zoom view."
@@ -452,7 +452,7 @@
   {
    "id": "camera",
    "name": "Camera",
-   "icon": "▣",
+   "icon": "\u25a3",
    "key": "KeyP",
    "slot": "chest",
    "description": "Photograph what you find. P captures to your journal."
@@ -460,7 +460,7 @@
   {
    "id": "lamp",
    "name": "Field Lamp",
-   "icon": "✦",
+   "icon": "\u2726",
    "key": "KeyL",
    "slot": "hand",
    "description": "Warm light for caves and night. L toggles."
@@ -468,10 +468,18 @@
   {
    "id": "journal",
    "name": "Journal",
-   "icon": "▤",
+   "icon": "\u25a4",
    "key": "KeyJ",
    "slot": "belt",
    "description": "Notes and photographs. J opens. Dictation later."
+  },
+  {
+   "id": "camp",
+   "name": "Camp kit",
+   "icon": "\u26fa",
+   "key": "KeyT",
+   "slot": "pack",
+   "description": "Pitch camp on dry land and rest until dawn or dusk. T opens camp."
   }
  ],
  "fauna": [

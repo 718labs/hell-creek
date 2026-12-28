@@ -323,3 +323,168 @@ html, body { height: 100%; overflow: hidden; background: #101c12;
 .title-card .fs-hint { margin-top: 10px; font-size: 13.5px; line-height: 1.5; font-weight: 700;
   color: #ffe9bd; background: rgba(232,179,75,.14); border: 1px solid rgba(232,179,75,.45);
   border-radius: 12px; padding: 9px 12px; }
+
+/* --- Landscape panels + persistent sound (Dec 28 playtest, hc00014) ---
+   Landscape phones are wide and short: panels use the width, two columns
+   where content fits, larger text, and scroll internally instead of
+   squeezing into a narrow portrait column. */
+#ui { z-index: 12; } /* sound banner must sit above the title card */
+.terra-audio-banner { position: absolute; left: 50%; transform: translateX(-50%);
+  top: calc(54px + env(safe-area-inset-top)); z-index: 45; pointer-events: auto;
+  min-height: 48px; max-width: calc(100vw - 24px); padding: 12px 20px; border-radius: 999px;
+  border: 2px solid #e8b34b; background: rgba(42,30,8,.96); color: #ffe9bd;
+  font: inherit; font-size: 16px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 10px 32px rgba(0,0,0,.6); white-space: nowrap; }
+.terra-audio-banner:active { transform: translateX(-50%) scale(.97); }
+.terra-audio-pending .terra-state { top: calc(112px + env(safe-area-inset-top)); }
+.terra-mute-btn { width: auto; min-width: 44px; height: 44px; padding: 0 14px;
+  border-radius: 999px; font-size: 14.5px; font-weight: 900; white-space: nowrap; }
+.terra-mute-btn.on { border-color: #e8b34b; color: #ffe9bd; background: rgba(42,30,8,.82); }
+/* Sound state never auto-fades — in Safari/PWA it is the only way back. */
+.terra-hud-idle .terra-mute-btn { opacity: 1; }
+.terra-panel { width: min(920px, calc(100vw - 32px)); max-height: calc(100dvh - 24px);
+  font-size: 16px; line-height: 1.5; }
+.terra-panel h2 { font-size: 26px; }
+.terra-panel-sub { font-size: 15.5px; line-height: 1.5; }
+.terra-inv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.terra-inv-item { margin-bottom: 0; font-size: 16px; padding: 14px; }
+.terra-inv-item small { font-size: 14.5px; }
+.terra-journal-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.terra-journal-cols h3 { font-size: 17px; color: #ffe9bd; margin-bottom: 8px; }
+.terra-notes { min-height: 180px; font-size: 16px; line-height: 1.5; resize: vertical; }
+.terra-photos { margin-top: 0; }
+.terra-photos figcaption { font-size: 13.5px; }
+.terra-controls { width: min(1020px, calc(100vw - 32px)); max-height: calc(100dvh - 24px);
+  padding: 58px 26px 16px; }
+.terra-controls-list { font-size: 16px; line-height: 1.5; }
+.terra-controls-foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+  flex: 0 0 auto; margin-top: 12px; }
+.terra-controls-foot .terra-panel-close { margin-top: 0; min-height: 52px; font-size: 15.5px; }
+.terra-controls-foot .terra-autohide-row { grid-column: 1 / -1; margin-top: 2px; font-size: 15px; }
+.terra-map { width: min(1060px, calc(100vw - 24px)); max-height: calc(100dvh - 16px); }
+.terra-map-cols { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+.terra-map-side .terra-panel-sub { margin-bottom: 10px; }
+.terra-map-hint { margin-top: 0; font-size: 16px; }
+.terra-install { width: min(820px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); }
+.terra-install h2 { font-size: 26px; }
+.terra-install-body { font-size: 16.5px; line-height: 1.55; }
+.terra-tip { max-width: min(380px, calc(100vw - 24px)); }
+.terra-tip p { font-size: 16px; }
+.title-card { width: min(860px, calc(100vw - 32px)); }
+.title-card .how { font-size: 16px; }
+.terra-cust-head h2 { font-size: 24px; color: #f6e7bd; margin-bottom: 4px; }
+.terra-cust-head p { font-size: 15px; line-height: 1.45; opacity: .9; margin-bottom: 12px; }
+@media (orientation: landscape) and (min-width: 640px) {
+  .terra-controls-list { grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+  .terra-install-body { grid-template-columns: 1fr 1fr; gap: 12px 24px; align-items: start; }
+  .terra-map-canvas { width: min(600px, calc(100dvh - 92px), 58vw); }
+  /* Customizer: options left (scrolling tabs + grid), explorer large right. */
+  .terra-customizer { left: 0; right: auto; top: 0; bottom: 0;
+    width: min(54vw, 640px); max-height: none; height: 100dvh;
+    display: flex; flex-direction: column; overflow: hidden;
+    border-top: 0; border-right: 1px solid rgba(232,179,75,.55);
+    border-radius: 0 22px 22px 0;
+    padding: calc(16px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom))
+      calc(18px + env(safe-area-inset-left)); }
+  .terra-cust-tabs { flex: 0 0 auto; }
+  .terra-cust-tab { min-height: 48px; font-size: 15.5px; padding: 11px 16px; }
+  .terra-cust-row { flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: start;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-right: 4px;
+    -webkit-overflow-scrolling: touch; }
+  .terra-cust-opt { min-height: 56px; font-size: 15.5px; }
+  .terra-cust-actions { flex: 0 0 auto; }
+  .terra-cust-stage { inset: 0 0 0 min(54vw, 640px); }
+  .terra-cust-hint { bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .title-card { text-align: left; padding: 22px 30px 16px; }
+  .title-card h1, .title-card .sub { text-align: center; }
+  .title-card #beginBtn, .title-card #customizeBtn { display: inline-block; }
+  .title-card .install { columns: 2; column-gap: 28px; font-size: 14.5px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .terra-audio-banner { top: calc(48px + env(safe-area-inset-top)); min-height: 44px;
+    font-size: 15px; padding: 10px 16px; }
+  .terra-audio-pending .terra-state { top: calc(100px + env(safe-area-inset-top)); }
+  .terra-mute-btn { top: calc(146px + env(safe-area-inset-top)); height: 40px; font-size: 13.5px; }
+  .terra-panel { padding: 56px 22px 16px; }
+  .terra-controls { padding: 52px 22px 12px; }
+  .terra-controls-list { font-size: 15px; }
+  .terra-map { padding: 10px 16px; }
+  .terra-map-canvas { width: min(560px, calc(100dvh - 76px), 56vw); }
+  .terra-map-hint { font-size: 15px; }
+  .terra-install { padding: 52px 22px 14px; }
+  .terra-install-body { font-size: 15.5px; }
+  .terra-cust-head p { margin-bottom: 8px; }
+  .title-card .how { font-size: 14.5px; line-height: 1.45; }
+  .title-card .install, .title-card .staging { display: none; }
+}
+@media (max-width: 639px) {
+  .terra-inv-grid, .terra-journal-cols, .terra-controls-foot { grid-template-columns: 1fr; }
+  .terra-map-cols { grid-template-columns: 1fr; }
+  .terra-audio-banner { white-space: normal; text-align: center; }
+}
+
+/* Title must fit short landscape without HUD collisions (hc00014 audit). */
+@media (orientation: landscape) and (max-height: 500px) {
+  .title-card { width: min(740px, calc(100vw - 190px)); max-height: calc(100dvh - 18px);
+    left: calc(50% - 42px); padding: 14px 24px 12px; overflow: auto; }
+  .title-card h1 { font-size: 34px; line-height: 1.05; }
+  .title-card .sub { font-size: 13.5px; margin: 2px 0 8px; }
+  .title-card .how { font-size: 14px; line-height: 1.42; }
+  .title-card .gear-line { font-size: 13px; margin: 8px 0 2px; }
+  .title-card .how.small { font-size: 13px; }
+  .title-card #beginBtn { margin-top: 10px; padding: 11px 24px; font-size: 16px; }
+  .title-card #customizeBtn { padding: 10px 20px; font-size: 14.5px; }
+  .terra-audio-banner { top: calc(6px + env(safe-area-inset-top)); left: calc(50% - 42px); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .title-card { top: calc(50% + 26px); max-height: calc(100dvh - 64px); }
+  .title-card br { display: none; }
+  .title-card #beginBtn { margin-right: 10px; }
+}
+/* While the title card is up, gameplay chrome stays out of its way;
+   clock, map, help and the sound controls remain reachable. */
+body:has(#titleCard) .terra-verb, body:has(#titleCard) .terra-state,
+body:has(#titleCard) .terra-hotbar, body:has(#titleCard) .terra-inv-btn,
+body:has(#titleCard) .terra-actions, body:has(#titleCard) .terra-lamp { display: none !important; }
+.terra-customizing .terra-verb, .terra-customizing .terra-hotbar,
+.terra-customizing .terra-inv-btn, .terra-customizing .terra-actions,
+.terra-customizing .terra-lamp { display: none !important; }
+.terra-guide { margin: 6px 0 12px; }
+.terra-guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.terra-guide-item { border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 8px 10px; opacity: .62; }
+.terra-guide-item.seen { opacity: 1; border-color: rgba(232,184,92,.55); }
+.terra-guide-item b { display: block; font-size: 15px; }
+.terra-guide-item small { font-size: 13px; opacity: .85; }
+.terra-camp { width: min(760px, calc(100vw - 32px)); }
+.terra-camp-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+@media (max-width: 640px) {
+  .terra-guide-grid { grid-template-columns: 1fr 1fr; }
+  .terra-camp-btns { grid-template-columns: 1fr; }
+}
+.terra-controls-scroll { flex: 1 1 auto; }
+.terra-controls h2 { margin-bottom: 6px; }
+.terra-controls-foot .terra-panel-close { min-height: 44px; }
+@media (max-height: 480px) {
+  .terra-controls { padding-top: 40px; }
+  .terra-controls-foot .terra-autohide-row { font-size: 13.5px; }
+}
+
+/* Binoculars: twin-circle mask, zoom controls, clear exit */
+.terra-binoc-mask { position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 38% 50%, transparent 34vmin, rgba(0,0,0,.55) 36vmin),
+    radial-gradient(circle at 62% 50%, transparent 34vmin, rgba(0,0,0,.55) 36vmin); }
+.terra-binoc .terra-view-close { pointer-events: auto; min-width: 150px; min-height: 52px; font-size: 16px; }
+.terra-binoc-zoom { position: absolute; right: calc(14px + env(safe-area-inset-right)); top: 50%;
+  transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px;
+  pointer-events: auto; }
+.terra-binoc-zoom button { width: 56px; height: 56px; border-radius: 50%; font-size: 30px; line-height: 1;
+  background: rgba(20,32,20,.82); color: #f3ecd9; border: 2px solid rgba(243,236,217,.65); }
+.terra-binoc-level { background: rgba(20,32,20,.82); color: #f3ecd9; border-radius: 999px;
+  padding: 5px 12px; font-size: 17px; font-weight: 700; }
+.terra-binoc .terra-view-hint { font-size: 16px; padding: 10px 16px; }
+
+.terra-species-card { width: min(760px, calc(100vw - 32px)); }
+.terra-species-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 12px 0; }
+.terra-species-grid div { display: flex; flex-direction: column; gap: 2px; }
+.terra-species-grid span { opacity: .92; }
