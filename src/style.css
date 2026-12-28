@@ -287,3 +287,39 @@ html, body { height: 100%; overflow: hidden; background: #101c12;
   .title-card button { padding: 10px 22px; margin-top: 8px; }
   .title-card .install, .title-card .staging { display: none; }
 }
+
+/* --- Full screen + auto-hide HUD (Dec 28 playtest) --- */
+.terra-fs-btn { position: absolute; left: 12px; top: calc(56px + env(safe-area-inset-top));
+  z-index: 12; pointer-events: auto; min-height: 40px; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid rgba(243,236,217,.45); background: rgba(16,28,18,.72); color: #f3ecd9;
+  font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; backdrop-filter: blur(6px); }
+.terra-fs-btn:active { transform: scale(.96); }
+.terra-install { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  z-index: 32; pointer-events: auto; width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px); overflow: auto;
+  background: rgba(18,30,20,.97); border: 1px solid rgba(232,179,75,.55); border-radius: 20px;
+  padding: 58px 22px 18px; box-shadow: 0 24px 60px rgba(0,0,0,.65); }
+.terra-install h2 { font-size: 22px; color: #f6e7bd; margin-bottom: 10px; }
+.terra-install-body { font-size: 15px; line-height: 1.55; display: grid; gap: 10px; }
+.terra-install-body ol { padding-left: 22px; display: grid; gap: 6px; }
+.terra-install .terra-view-close { top: 10px; right: 10px; min-width: 84px; min-height: 46px;
+  font-size: 14px; padding: 10px 14px; }
+.terra-install-ok, .terra-install-now { width: 100%; min-height: 52px; margin-top: 14px; font-size: 15.5px; }
+.terra-autohide-row { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px;
+  font-size: 14.5px; line-height: 1.45; cursor: pointer; }
+.terra-autohide-row input { width: 22px; height: 22px; flex: 0 0 auto; accent-color: #e8b34b; }
+/* Idle fade: chrome only — prompts, panels, map and tips stay full strength. */
+.terra-clock, .terra-compass, .terra-map-btn, .terra-help-btn, .terra-mute-btn, .terra-fs-btn,
+.terra-hotbar, .terra-inv-btn, .terra-actions, .terra-lamp { transition: opacity .8s ease; }
+.terra-hud-idle .terra-clock, .terra-hud-idle .terra-compass, .terra-hud-idle .terra-map-btn,
+.terra-hud-idle .terra-help-btn, .terra-hud-idle .terra-mute-btn, .terra-hud-idle .terra-fs-btn,
+.terra-hud-idle .terra-hotbar, .terra-hud-idle .terra-inv-btn,
+.terra-hud-idle .terra-actions, .terra-hud-idle .terra-lamp { opacity: .28; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .terra-fs-btn { top: calc(48px + env(safe-area-inset-top)); min-height: 36px; padding: 6px 12px; font-size: 12.5px; }
+  .terra-install { padding: 50px 18px 12px; }
+  .terra-install-body { font-size: 13.5px; }
+}
+.title-card .fs-hint { margin-top: 10px; font-size: 13.5px; line-height: 1.5; font-weight: 700;
+  color: #ffe9bd; background: rgba(232,179,75,.14); border: 1px solid rgba(232,179,75,.45);
+  border-radius: 12px; padding: 9px 12px; }
