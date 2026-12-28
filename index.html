@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="src/style.css?v=20261228-hc00003">
+<link rel="stylesheet" href="src/style.css?v=20261228-hc00004">
 <script type="importmap">
 {"imports": {
   "three": "./vendor/three.module.min.js",
@@ -30,9 +30,13 @@
 <header class="title-card" id="titleCard">
   <h1>Hell Creek</h1>
   <p class="sub">68 million years ago · a naturalist's journal</p>
-  <p class="how"><b>W</b>/↑ walks forward, <b>A</b>/<b>D</b> or ←/→ turn, <b>S</b>/↓ steps back — or use the left thumbstick (push up to walk, left/right to turn). Drag to look around freely while walking (or <b>Q</b>/<b>E</b> look left/right, <b>R</b>/<b>F</b> up/down, <b>V</b> or double-tap resets behind you); the view eases back on its own after a few seconds.
-  <b>Shift</b> runs, <b>C</b> crouches, scroll zooms. The valley keeps its own time —
-  dawn, noon, dusk and night each change what you'll find.</p>
+  <p class="how"><b>WASD</b>/arrows move relative to the camera — you turn toward where you walk.
+  Drag to orbit and tilt the camera freely (right side on touch), scroll or pinch to zoom,
+  <b>V</b> or double-tap resets behind you. Left thumbstick moves on touch.
+  <b>Shift</b> runs, <b>Space</b> jumps, <b>C</b> crouches, <b>L</b> lights your field lamp,
+  <b>E</b> interacts. Gear on the hotbar (1–4): <b>B</b> binoculars, <b>P</b> camera, <b>L</b> lamp, <b>J</b> journal, <b>I</b> inventory. Follow the creeks to Mirror Lake, wander the forest and open floodplain —
+  and if you find the Bone Cave, you can walk straight in, but it is pitch dark without your lamp.
+  The valley keeps its own time — dawn, noon, dusk and night each change what you'll find.</p>
   <button id="beginBtn" type="button">Step into the valley</button>
   <details class="install">
     <summary>Install on your phone</summary>
@@ -41,7 +45,7 @@
     <p><b>Desktop:</b> use the install icon in the Chrome/Edge address bar.</p>
     <p>Installed, Hell Creek plays full-screen and offline. Your journal and progress stay on your device.</p>
   </details>
-  <p class="staging">Terra Engine Phase 0 staging build — terrain, sky, day cycle. Dinosaurs arrive in Phase 1.</p>
+  <p class="staging">Terra Engine staging build — river, creeks, lakes, forest, floodplain and the Bone Cave. Dinosaurs arrive in Phase 1.</p>
 </header>
 <button id="helpBtn" type="button" aria-label="Help">?</button>
 <script>
@@ -52,8 +56,8 @@
     if (!document.getElementById("titleCard")) location.search = "";
   });
   if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
-    navigator.serviceWorker.register("sw.js?v=20261228-hc00003").catch(() => {});
+    navigator.serviceWorker.register("sw.js?v=20261228-hc00004").catch(() => {});
 </script>
-<script type="module" src="src/main.js?v=20261228-hc00003"></script>
+<script type="module" src="src/main.js?v=20261228-hc00004"></script>
 </body>
 </html>

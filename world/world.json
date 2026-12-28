@@ -1,1 +1,385 @@
-{"biomes":[{"ambientAudio":"meadow","density":0.8,"id":"floodplain","vegetation":["fern","horsetail","broadleaf"]},{"ambientAudio":"river","id":"river","vegetation":["reed"],"waterLevel":2.2},{"ambientAudio":"forest","density":1.0,"id":"forest","vegetation":["broadleaf","conifer","fern"]},{"density":0.6,"id":"fern-prairie","vegetation":["fern","cycad"]},{"density":0.15,"id":"badlands","vegetation":["scrub","conifer"]}],"dayLengthMinutes":20,"id":"hell-creek","name":"Hell Creek, 68 Million Years Ago","pointsOfInterest":[{"discovery":"poi-watering-hole","id":"watering-hole","name":"The Watering Hole","pondRadius":70,"radius":90,"x":210,"z":60},{"discovery":"poi-nesting","id":"nesting-ground","name":"Nesting Ground","radius":90,"x":-420,"z":-180},{"discovery":"poi-bonebed","id":"bonebed","name":"The Bonebed","radius":70,"x":560,"z":-520},{"discovery":"poi-overlook","id":"bluff-overlook","name":"Bluff Overlook","radius":80,"x":-760,"z":620},{"discovery":"poi-hot-spring","id":"hot-spring","name":"Hot Spring","pondRadius":34,"radius":60,"x":480,"z":560}],"riverOffsetX":40,"seed":68068,"sizeMeters":[2048,2048],"spawn":{"heading":200,"x":-120,"z":420},"spawnTables":[{"group":[6,12],"home":"watering-hole","radius":500,"species":"triceratops"},{"group":[1,1],"home":"bonebed","radius":1200,"species":"tyrannosaurus"}],"startTime":0.32,"waterLevel":2.2}
+{
+  "biomes": [
+    {
+      "id": "forest",
+      "density": 1.0,
+      "vegetation": [
+        "broadleaf-plane-magnolia",
+        "metasequoia",
+        "araucaria",
+        "fern",
+        "bush",
+        "fallen-log"
+      ],
+      "ambientAudio": "forest",
+      "note": "Angiosperm canopy dominant (~90% of flora), conifers mixed"
+    },
+    {
+      "id": "woodland",
+      "density": 0.6,
+      "vegetation": [
+        "broadleaf",
+        "cycad",
+        "fern"
+      ],
+      "ambientAudio": "forest"
+    },
+    {
+      "id": "floodplain",
+      "density": 0.3,
+      "vegetation": [
+        "fern-groundcover",
+        "cycad",
+        "shrub"
+      ],
+      "ambientAudio": "meadow",
+      "note": "Open grazing floodplain; NO grass (pre-grassland)"
+    },
+    {
+      "id": "riparian",
+      "density": 0.8,
+      "vegetation": [
+        "sabal-palm",
+        "willow",
+        "horsetail",
+        "fern"
+      ],
+      "ambientAudio": "river",
+      "note": "Levee + bank corridor"
+    },
+    {
+      "id": "swamp",
+      "density": 0.7,
+      "vegetation": [
+        "taxodium",
+        "horsetail",
+        "fern"
+      ],
+      "ambientAudio": "swamp",
+      "note": "Poorly drained lowland, cypress knees"
+    },
+    {
+      "id": "river",
+      "waterLevel": 2.2,
+      "vegetation": [
+        "horsetail"
+      ],
+      "ambientAudio": "river"
+    },
+    {
+      "id": "badlands",
+      "density": 0.12,
+      "vegetation": [
+        "araucaria",
+        "scrub",
+        "rock"
+      ],
+      "note": "Bluff fringe / world edge (modern badlands are erosion, not Cretaceous habitat)"
+    }
+  ],
+  "dayLengthMinutes": 20,
+  "id": "hell-creek",
+  "name": "Hell Creek, 68 Million Years Ago",
+  "pointsOfInterest": [
+    {
+      "discovery": "poi-watering-hole",
+      "id": "watering-hole",
+      "name": "The Watering Hole",
+      "pondRadius": 70,
+      "radius": 90,
+      "x": 210,
+      "z": 60
+    },
+    {
+      "discovery": "poi-nesting",
+      "id": "nesting-ground",
+      "name": "Nesting Ground",
+      "radius": 90,
+      "x": -370,
+      "z": -285
+    },
+    {
+      "discovery": "poi-bonebed",
+      "id": "bonebed",
+      "name": "The Bonebed",
+      "radius": 70,
+      "x": 560,
+      "z": -520
+    },
+    {
+      "discovery": "poi-overlook",
+      "id": "bluff-overlook",
+      "name": "Bluff Overlook",
+      "radius": 80,
+      "x": -760,
+      "z": 620
+    },
+    {
+      "discovery": "poi-hot-spring",
+      "id": "hot-spring",
+      "name": "Hot Spring",
+      "pondRadius": 34,
+      "radius": 60,
+      "x": 480,
+      "z": 560
+    },
+    {
+      "id": "mirror-lake",
+      "name": "Mirror Lake",
+      "x": 455,
+      "z": -285,
+      "radius": 170,
+      "discovery": "poi-mirror-lake"
+    },
+    {
+      "id": "bone-cave",
+      "name": "The Bone Cave",
+      "x": 690,
+      "z": -630,
+      "radius": 70,
+      "discovery": "poi-bone-cave"
+    }
+  ],
+  "riverOffsetX": 40,
+  "seed": 68068,
+  "sizeMeters": [
+    2048,
+    2048
+  ],
+  "spawn": {
+    "heading": 200,
+    "x": -120,
+    "z": 420
+  },
+  "spawnTables": [
+    {
+      "group": [
+        6,
+        12
+      ],
+      "home": "watering-hole",
+      "radius": 500,
+      "species": "triceratops"
+    },
+    {
+      "group": [
+        1,
+        1
+      ],
+      "home": "bonebed",
+      "radius": 1200,
+      "species": "tyrannosaurus"
+    }
+  ],
+  "startTime": 0.32,
+  "waterLevel": 2.2,
+  "creeks": [
+    {
+      "id": "west-creek",
+      "width": 13,
+      "points": [
+        [
+          -840,
+          -540
+        ],
+        [
+          -640,
+          -450
+        ],
+        [
+          -440,
+          -375
+        ],
+        [
+          -240,
+          -315
+        ],
+        [
+          -40,
+          -280
+        ],
+        [
+          70,
+          -262
+        ]
+      ]
+    },
+    {
+      "id": "east-creek",
+      "width": 12,
+      "points": [
+        [
+          840,
+          450
+        ],
+        [
+          660,
+          365
+        ],
+        [
+          520,
+          275
+        ],
+        [
+          395,
+          190
+        ],
+        [
+          300,
+          140
+        ],
+        [
+          225,
+          118
+        ]
+      ]
+    },
+    {
+      "id": "south-creek",
+      "width": 12,
+      "points": [
+        [
+          -700,
+          820
+        ],
+        [
+          -520,
+          705
+        ],
+        [
+          -355,
+          600
+        ],
+        [
+          -190,
+          505
+        ],
+        [
+          -20,
+          455
+        ],
+        [
+          150,
+          432
+        ],
+        [
+          235,
+          428
+        ]
+      ]
+    }
+  ],
+  "lakes": [
+    {
+      "id": "mirror-lake",
+      "name": "Mirror Lake",
+      "x": 455,
+      "z": -285,
+      "radius": 155,
+      "depth": 2.4
+    },
+    {
+      "id": "heron-pond",
+      "name": "Heron Pond",
+      "x": -520,
+      "z": 180,
+      "radius": 88,
+      "depth": 1.9
+    }
+  ],
+  "cave": {
+    "id": "bone-cave",
+    "name": "The Bone Cave",
+    "x": 690,
+    "z": -650,
+    "floorY": 15.2,
+    "floorRadius": 58,
+    "chamberRadius": 17,
+    "entranceZ": -610
+  },
+  "habitats": [
+    {
+      "kind": "nesting",
+      "name": "Nesting Ground",
+      "x": -370,
+      "z": -285,
+      "note": "Sandy levee beside west creek"
+    },
+    {
+      "kind": "thicket",
+      "name": "Hiding Thicket",
+      "x": -560,
+      "z": 60,
+      "note": "Fern/cycad understory + log jam near Heron Pond"
+    },
+    {
+      "kind": "drinking",
+      "name": "Drinking Shore",
+      "x": 455,
+      "z": -128,
+      "note": "Mirror Lake south shore"
+    },
+    {
+      "kind": "drinking",
+      "name": "The Watering Hole",
+      "x": 210,
+      "z": 60,
+      "note": "Oxbow pond"
+    },
+    {
+      "kind": "sleeping",
+      "name": "Shaded Forest",
+      "x": -650,
+      "z": 450,
+      "note": "Dense canopy sleeping area"
+    },
+    {
+      "kind": "grazing",
+      "name": "Grazing Floodplain",
+      "x": 650,
+      "z": 150,
+      "note": "Open fern/shrub floodplain"
+    },
+    {
+      "kind": "lookout",
+      "name": "Bluff Overlook",
+      "x": -760,
+      "z": 620,
+      "note": "Rocky bluff lookout"
+    }
+  ],
+  "items": [
+    {
+      "id": "binoculars",
+      "name": "Binoculars",
+      "icon": "\u25c9\u25c9",
+      "key": "KeyB",
+      "slot": "eyes",
+      "description": "Scout distance and danger. B toggles the zoom view."
+    },
+    {
+      "id": "camera",
+      "name": "Camera",
+      "icon": "\u25a3",
+      "key": "KeyP",
+      "slot": "chest",
+      "description": "Photograph what you find. P captures to your journal."
+    },
+    {
+      "id": "lamp",
+      "name": "Field Lamp",
+      "icon": "\u2726",
+      "key": "KeyL",
+      "slot": "hand",
+      "description": "Warm light for caves and night. L toggles."
+    },
+    {
+      "id": "journal",
+      "name": "Journal",
+      "icon": "\u25a4",
+      "key": "KeyJ",
+      "slot": "belt",
+      "description": "Notes and photographs. J opens. Dictation later."
+    }
+  ]
+}

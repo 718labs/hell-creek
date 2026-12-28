@@ -44,3 +44,49 @@ html, body { height: 100%; overflow: hidden; background: #101c12;
 #helpBtn { position: fixed; right: 12px; bottom: calc(34px + env(safe-area-inset-bottom)); z-index: 6;
   width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(243,236,217,.35);
   background: rgba(16,28,18,.62); color: #f3ecd9; font: inherit; font-weight: 900; cursor: pointer; }
+.terra-lamp { position: absolute; right: 12px; bottom: calc(82px + env(safe-area-inset-bottom));
+  pointer-events: auto; border-radius: 999px; border: 1px solid rgba(243,236,217,.35);
+  background: rgba(16,28,18,.62); color: #f3ecd9; font: inherit; font-weight: 800; font-size: 13px;
+  padding: 9px 14px; cursor: pointer; backdrop-filter: blur(6px); }
+.terra-lamp.on { background: rgba(120,78,20,.85); border-color: #e8b34b; color: #ffe9bd; }
+.terra-actions { position: absolute; right: 12px; bottom: calc(128px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.terra-act { pointer-events: auto; border-radius: 999px; border: 1px solid rgba(243,236,217,.35);
+  background: rgba(16,28,18,.55); color: #f3ecd9; font: inherit; font-weight: 800; font-size: 13px;
+  padding: 10px 15px; cursor: pointer; backdrop-filter: blur(6px); min-width: 76px; }
+.terra-act.on { background: rgba(120,78,20,.85); border-color: #e8b34b; color: #ffe9bd; }
+.terra-interact { background: rgba(120,78,20,.9); border-color: #e8b34b; color: #ffe9bd; }
+@media (pointer: fine) { .terra-actions { opacity: .55; } .terra-actions:hover { opacity: 1; } }
+.terra-hotbar { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); display: flex; gap: 8px; }
+.terra-slot { pointer-events: auto; position: relative; width: 52px; height: 52px; border-radius: 14px;
+  border: 1px solid rgba(243,236,217,.35); background: rgba(16,28,18,.62); color: #f3ecd9;
+  font: inherit; cursor: pointer; backdrop-filter: blur(6px); }
+.terra-slot.on { border-color: #e8b34b; background: rgba(120,78,20,.8); }
+.terra-slot-icon { font-size: 19px; }
+.terra-slot-key { position: absolute; top: 3px; right: 7px; font-size: 10px; opacity: .75; }
+.terra-inv-btn { position: absolute; left: 12px; bottom: calc(14px + env(safe-area-inset-bottom));
+  pointer-events: auto; border-radius: 999px; border: 1px solid rgba(243,236,217,.35);
+  background: rgba(16,28,18,.62); color: #f3ecd9; font: inherit; font-weight: 800; font-size: 13px;
+  padding: 10px 15px; cursor: pointer; backdrop-filter: blur(6px); }
+.terra-panel { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: min(430px, calc(100vw - 28px)); max-height: calc(100dvh - 40px); overflow: auto;
+  background: rgba(18,30,20,.94); border: 1px solid rgba(232,179,75,.45); border-radius: 20px;
+  padding: 20px; pointer-events: auto; z-index: 9; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.terra-panel h2 { font-size: 22px; color: #f6e7bd; margin-bottom: 6px; }
+.terra-panel-sub { opacity: .8; font-size: 14px; margin-bottom: 12px; }
+.terra-inv-item { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left;
+  background: rgba(243,236,217,.06); border: 1px solid rgba(243,236,217,.2); border-radius: 14px;
+  color: #f3ecd9; font: inherit; padding: 12px; margin-bottom: 8px; cursor: pointer; }
+.terra-inv-item.on { border-color: #e8b34b; }
+.terra-inv-item small { display: block; opacity: .78; margin-top: 2px; line-height: 1.35; }
+.terra-notes { width: 100%; border-radius: 12px; border: 1px solid rgba(243,236,217,.3);
+  background: rgba(243,236,217,.08); color: #f3ecd9; font: inherit; padding: 10px; }
+.terra-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.terra-photos figure { margin: 0; } .terra-photos img { width: 100%; border-radius: 10px; display: block; }
+.terra-photos figcaption { font-size: 12px; opacity: .8; margin-top: 4px; text-transform: capitalize; }
+.terra-panel-close { margin-top: 14px; background: #e8b34b; color: #2a1e08; border: 0; cursor: pointer;
+  font: inherit; font-weight: 900; padding: 10px 20px; border-radius: 999px; }
+.terra-binoc { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 42% 50%, transparent 26vmin, rgba(0,0,0,.92) 27vmin),
+              radial-gradient(circle at 58% 50%, transparent 26vmin, rgba(0,0,0,.92) 27vmin); }
