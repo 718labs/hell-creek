@@ -1,5 +1,5 @@
 // Hell Creek service worker — cache-first assets, network-first navigation.
-const VERSION = "20261228-hc00009";
+const VERSION = "20261228-hc00010";
 const CACHE = "hell-creek-" + VERSION;
 const ASSETS = [
   ".", "index.html", "src/style.css?v=" + VERSION, "src/main.js?v=" + VERSION,
