@@ -152,3 +152,11 @@ is in the in-game journal notes (SPECIES table). Key calls:
 Sources: Hell Creek faunal lists (formation overviews), Arbour &
 Mallon 2017 (Ankylosaurus), DePalma et al. 2015 (Dakotaraptor),
 Evans et al. 2013 (Acheroraptor), Horner & Goodwin growth series.
+
+- **Flowers (added Dec 28, 2026).** Angiosperms dominated Hell Creek flora
+  by the late Maastrichtian: magnolia/laurel relatives and platanoids in
+  the canopy, flowering shrubs in clearings, and water lilies
+  (Nymphaeaceae, known from the Cretaceous) on ponds/oxbows. Built as
+  instanced flowering shrubs + blossom clusters in clearings and lily
+  pads/blooms on still water. No grassland flowers, and no human
+  structures of any kind — the player is the only human.
