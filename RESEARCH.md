@@ -120,3 +120,35 @@ https://www.gbif.org/species/113684498 ·
 https://dinolifepedia.com/en/terms/frill-parietal-squamosal-frill ·
 https://www.smithsonianmag.com/science-nature/at-last-a-true-protoceratops-nest-126252413/ ·
 https://dlab.epfl.ch/wikispeedia/wpcd/wp/t/Triceratops.htm
+
+## Full roster + sound (Dec 28, hc00008)
+
+18 species, 153 individuals, 3×3 km. Evidence vs inference per species
+is in the in-game journal notes (SPECIES table). Key calls:
+- Edmontosaurus annectens: common, huge (~12 m), likely herds; healed
+  T. rex tooth in a tail vertebra = hunted alive (evidence).
+- Ankylosaurus: armored, tail club, scant material; solitary (inference).
+- Pachycephalosaurus: dome ~22 cm; injuries fit flank-butting/display.
+- Thescelosaurus / Leptoceratops (~2 m) / Struthiomimus sedens / Anzu:
+  small herbivores/omnivores; flocking and fleeing are inference.
+- Torosaurus: present in Hell Creek, rarer than Triceratops; genus vs
+  mature Triceratops still debated — journal states the debate.
+- Tyrannosaurus: solitary apex; crepuscular patrol + low rumble are
+  inference. Dakotaraptor (5.5 m, quill knobs = feathers) pair and
+  Acheroraptor (2.3 m) dusk hunting are inference.
+- Giant azhdarchid: Hell Creek pterosaur material is fragmentary;
+  Quetzalcoatlus proper is Texan — labelled inference in-game.
+- Borealosuchus (common crocodylian), Basilemys (terrestrial thick-
+  shelled turtle ~1.5 m), Alphadon (opossum-like mammal, nocturnal
+  inference), Avisaurus (early bird), gar (river fish): presence is
+  evidence; daily rhythms are living-relative inference.
+- Sound: no dinosaur vocal organ fossilizes. Living archosaurs use
+  closed-mouth low-frequency booms (birds, crocodylians); hadrosaur
+  crest resonance and rex infrasonic rumble are guesses, labelled as
+  such in the controls card. No movie roars.
+- Nests/eggs/young: babies/juveniles in family groups and nesting-
+  scrape visits are inference except where relative evidence exists
+  (hadrosaur nesting colonies elsewhere; Protoceratops nest care).
+Sources: Hell Creek faunal lists (formation overviews), Arbour &
+Mallon 2017 (Ankylosaurus), DePalma et al. 2015 (Dakotaraptor),
+Evans et al. 2013 (Acheroraptor), Horner & Goodwin growth series.

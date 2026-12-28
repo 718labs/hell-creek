@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="src/style.css?v=20261228-hc00007">
+<link rel="stylesheet" href="src/style.css?v=20261228-hc00009">
 <script type="importmap">
 {"imports": {
   "three": "./vendor/three.module.min.js",
@@ -31,14 +31,14 @@
 <p>Rotate your phone<br><span>Hell Creek plays in landscape</span></p></div>
 <header class="title-card" id="titleCard">
   <h1>Hell Creek</h1>
-  <p class="sub">68 million years ago · a naturalist's journal</p>
-  <p class="how"><b>WASD</b>/arrows move relative to the camera — you turn toward where you walk.
-  Drag to orbit and tilt the camera freely (right side on touch), scroll or pinch to zoom,
-  <b>V</b> or double-tap resets behind you. Left thumbstick moves on touch.
-  <b>Shift</b> runs, <b>Space</b> jumps, <b>C</b> crouches, <b>L</b> lights your field lamp,
-  <b>E</b> interacts. Tap the labelled gear at the bottom (or <b>B</b> binoculars, <b>P</b> camera, <b>L</b> lamp, <b>J</b> journal, <b>I</b> inventory) — tap it again, tap ✕ Close, or press Esc to exit any view. Tap <b>Map</b> (top right) or press <b>M</b> for your field map. Fresh Triceratops tracks lead northeast from where you start — they graze in the morning, drink at noon, rest at dusk. Tap <b>?</b> any time for controls. Follow the creeks to Mirror Lake, wander the forest and open floodplain —
-  and if you find the Bone Cave, you can walk straight in, but it is pitch dark without your lamp.
-  The valley keeps its own time — dawn, noon, dusk and night each change what you'll find.</p>
+  <p class="sub">Montana, 66 million years ago — the last spring of the dinosaurs</p>
+  <p class="how">You are a field naturalist alone in a living valley. Triceratops graze at
+  dawn, Edmontosaurus herds drink at noon, a Tyrannosaurus patrols at dusk, and small
+  mammals come out after dark. Nothing here waits for you — every animal lives by its
+  own rhythm. <b>Find them. Track them. Sketch them.</b></p>
+  <p class="gear-line">◉◉ Binoculars &nbsp;·&nbsp; ▣ Camera &nbsp;·&nbsp; ✦ Field lamp &nbsp;·&nbsp; ▤ Journal &nbsp;·&nbsp; 🗺 Map</p>
+  <p class="how small">Fresh three-toed tracks lead northeast from where you start.
+  Follow them before the herd moves on. 🔊 Sound starts on your first tap.</p>
   <button id="beginBtn" type="button">Step into the valley</button><br>
   <button id="customizeBtn" type="button">Customize your explorer</button>
   <details class="install">
@@ -48,19 +48,19 @@
     <p><b>Desktop:</b> use the install icon in the Chrome/Edge address bar.</p>
     <p>Installed, Hell Creek plays full-screen and offline. Your journal and progress stay on your device.</p>
   </details>
-  <p class="staging">Terra Engine staging build — Triceratops family groups and lone adults roam the valley. Follow their tracks.</p>
+  <p class="staging">18 species · 3×3 km valley · no combat, no death — just you, your journal, and the last dinosaurs.</p>
 </header>
 <script>
   const card = document.getElementById("titleCard");
   if (new URLSearchParams(location.search).has("notitle")) card.remove();
   const lockLandscape = () => { try { screen.orientation?.lock?.("landscape").catch(() => {}); } catch {} };
-  document.getElementById("beginBtn")?.addEventListener("click", () => { card.remove(); lockLandscape(); });
+  document.getElementById("beginBtn")?.addEventListener("click", () => { card.remove(); lockLandscape(); window.__terra?.showTips?.(); });
   document.getElementById("customizeBtn")?.addEventListener("click", () => {
     card.remove(); lockLandscape(); window.__terra?.openCustomizer?.();
   });
   if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
-    navigator.serviceWorker.register("sw.js?v=20261228-hc00007").catch(() => {});
+    navigator.serviceWorker.register("sw.js?v=20261228-hc00009").catch(() => {});
 </script>
-<script type="module" src="src/main.js?v=20261228-hc00007"></script>
+<script type="module" src="src/main.js?v=20261228-hc00009"></script>
 </body>
 </html>

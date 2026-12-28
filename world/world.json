@@ -138,13 +138,61 @@
    "z": -630,
    "radius": 70,
    "discovery": "poi-bone-cave"
+  },
+  {
+   "id": "north-bluffs",
+   "name": "North Bluffs",
+   "x": -900,
+   "z": -1180,
+   "radius": 150,
+   "discovery": "poi-north-bluffs"
+  },
+  {
+   "id": "south-swamp",
+   "name": "South Swamp",
+   "x": 720,
+   "z": 1150,
+   "radius": 150,
+   "discovery": "poi-south-swamp"
+  },
+  {
+   "id": "east-prairie",
+   "name": "East Fern Prairie",
+   "x": 1150,
+   "z": 300,
+   "radius": 160,
+   "discovery": "poi-east-prairie"
+  },
+  {
+   "id": "west-forest",
+   "name": "West Deep Forest",
+   "x": -1150,
+   "z": -200,
+   "radius": 160,
+   "discovery": "poi-west-forest"
+  },
+  {
+   "id": "north-lake",
+   "name": "North Lake",
+   "x": -720,
+   "z": -980,
+   "radius": 170,
+   "discovery": "poi-north-lake"
+  },
+  {
+   "id": "south-pond",
+   "name": "South Pond",
+   "x": 820,
+   "z": 980,
+   "radius": 140,
+   "discovery": "poi-south-pond"
   }
  ],
  "riverOffsetX": 40,
  "seed": 68068,
  "sizeMeters": [
-  2048,
-  2048
+  3072,
+  3072
  ],
  "spawn": {
   "heading": 153,
@@ -285,6 +333,22 @@
    "z": 180,
    "radius": 88,
    "depth": 1.9
+  },
+  {
+   "id": "north-lake",
+   "name": "North Lake",
+   "x": -720,
+   "z": -980,
+   "radius": 130,
+   "depth": 2.2
+  },
+  {
+   "id": "south-pond",
+   "name": "South Pond",
+   "x": 820,
+   "z": 980,
+   "radius": 105,
+   "depth": 1.9
   }
  ],
  "cave": {
@@ -346,6 +410,34 @@
    "x": -760,
    "z": 620,
    "note": "Rocky bluff lookout"
+  },
+  {
+   "kind": "grazing",
+   "name": "East Fern Prairie",
+   "x": 1150,
+   "z": 300,
+   "note": "Outer floodplain grazing"
+  },
+  {
+   "kind": "sleeping",
+   "name": "West Deep Forest",
+   "x": -1150,
+   "z": -200,
+   "note": "Outer forest shade"
+  },
+  {
+   "kind": "drinking",
+   "name": "North Lake Shore",
+   "x": -720,
+   "z": -850,
+   "note": "North Lake south shore"
+  },
+  {
+   "kind": "drinking",
+   "name": "South Pond Shore",
+   "x": 820,
+   "z": 880,
+   "note": "South Pond north shore"
   }
  ],
  "items": [
@@ -493,6 +585,910 @@
     "nest": [
      360,
      -80
+    ]
+   }
+  },
+  {
+   "species": "edmontosaurus",
+   "label": "Edmontosaurus herd",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "juvenile",
+    "juvenile",
+    "juvenile",
+    "baby",
+    "baby"
+   ],
+   "homeRange": {
+    "graze": [
+     310,
+     10
+    ],
+    "drink": [
+     215,
+     95
+    ],
+    "rest": [
+     90,
+     -60
+    ],
+    "nest": [
+     300,
+     140
+    ]
+   }
+  },
+  {
+   "species": "edmontosaurus",
+   "label": "Edmontosaurus herd (east prairie)",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "juvenile",
+    "juvenile",
+    "baby"
+   ],
+   "homeRange": {
+    "graze": [
+     1080,
+     260
+    ],
+    "drink": [
+     900,
+     700
+    ],
+    "rest": [
+     980,
+     120
+    ],
+    "nest": [
+     1120,
+     420
+    ]
+   }
+  },
+  {
+   "species": "ankylosaurus",
+   "label": "Solitary Ankylosaurus",
+   "herd": [
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     520,
+     420
+    ],
+    "drink": [
+     480,
+     560
+    ],
+    "rest": [
+     430,
+     330
+    ],
+    "nest": [
+     520,
+     420
+    ]
+   }
+  },
+  {
+   "species": "ankylosaurus",
+   "label": "Solitary Ankylosaurus (west forest)",
+   "herd": [
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     -980,
+     -120
+    ],
+    "drink": [
+     -720,
+     -850
+    ],
+    "rest": [
+     -1080,
+     -260
+    ],
+    "nest": [
+     -980,
+     -120
+    ]
+   }
+  },
+  {
+   "species": "ankylosaurus",
+   "label": "Ankylosaurus with young",
+   "herd": [
+    "adult",
+    "juvenile"
+   ],
+   "homeRange": {
+    "graze": [
+     -260,
+     640
+    ],
+    "drink": [
+     -190,
+     520
+    ],
+    "rest": [
+     -340,
+     720
+    ],
+    "nest": [
+     -260,
+     640
+    ]
+   }
+  },
+  {
+   "species": "pachycephalosaurus",
+   "label": "Pachycephalosaurus group",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "juvenile",
+    "juvenile",
+    "baby"
+   ],
+   "homeRange": {
+    "graze": [
+     -620,
+     320
+    ],
+    "drink": [
+     -470,
+     210
+    ],
+    "rest": [
+     -700,
+     430
+    ],
+    "nest": [
+     -580,
+     250
+    ]
+   }
+  },
+  {
+   "species": "pachycephalosaurus",
+   "label": "Pachycephalosaurus group (north)",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "juvenile"
+   ],
+   "homeRange": {
+    "graze": [
+     -420,
+     -620
+    ],
+    "drink": [
+     -650,
+     -880
+    ],
+    "rest": [
+     -520,
+     -720
+    ],
+    "nest": [
+     -380,
+     -560
+    ]
+   }
+  },
+  {
+   "species": "thescelosaurus",
+   "label": "Thescelosaurus group",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "juvenile",
+    "juvenile"
+   ],
+   "homeRange": {
+    "graze": [
+     -40,
+     470
+    ],
+    "drink": [
+     80,
+     430
+    ],
+    "rest": [
+     -150,
+     540
+    ],
+    "nest": [
+     20,
+     520
+    ]
+   }
+  },
+  {
+   "species": "thescelosaurus",
+   "label": "Thescelosaurus group (river)",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "juvenile",
+    "juvenile"
+   ],
+   "homeRange": {
+    "graze": [
+     330,
+     -260
+    ],
+    "drink": [
+     390,
+     -180
+    ],
+    "rest": [
+     260,
+     -340
+    ],
+    "nest": [
+     370,
+     -320
+    ]
+   }
+  },
+  {
+   "species": "thescelosaurus",
+   "label": "Thescelosaurus group (south)",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "baby"
+   ],
+   "homeRange": {
+    "graze": [
+     620,
+     760
+    ],
+    "drink": [
+     760,
+     900
+    ],
+    "rest": [
+     540,
+     860
+    ],
+    "nest": [
+     680,
+     700
+    ]
+   }
+  },
+  {
+   "species": "struthiomimus",
+   "label": "Struthiomimus flock",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "juvenile",
+    "juvenile"
+   ],
+   "homeRange": {
+    "graze": [
+     760,
+     -60
+    ],
+    "drink": [
+     560,
+     -160
+    ],
+    "rest": [
+     660,
+     80
+    ],
+    "nest": [
+     820,
+     40
+    ]
+   }
+  },
+  {
+   "species": "struthiomimus",
+   "label": "Struthiomimus flock (north)",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     -180,
+     -900
+    ],
+    "drink": [
+     -620,
+     -900
+    ],
+    "rest": [
+     -320,
+     -1020
+    ],
+    "nest": [
+     -120,
+     -820
+    ]
+   }
+  },
+  {
+   "species": "leptoceratops",
+   "label": "Leptoceratops group",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "juvenile",
+    "juvenile",
+    "baby",
+    "baby"
+   ],
+   "homeRange": {
+    "graze": [
+     -520,
+     -420
+    ],
+    "drink": [
+     -360,
+     -330
+    ],
+    "rest": [
+     -620,
+     -520
+    ],
+    "nest": [
+     -470,
+     -370
+    ]
+   }
+  },
+  {
+   "species": "torosaurus",
+   "label": "Solitary Torosaurus",
+   "herd": [
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     900,
+     -520
+    ],
+    "drink": [
+     520,
+     -300
+    ],
+    "rest": [
+     980,
+     -640
+    ],
+    "nest": [
+     900,
+     -520
+    ]
+   }
+  },
+  {
+   "species": "torosaurus",
+   "label": "Solitary Torosaurus (south)",
+   "herd": [
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     -760,
+     900
+    ],
+    "drink": [
+     760,
+     900
+    ],
+    "rest": [
+     -880,
+     1020
+    ],
+    "nest": [
+     -760,
+     900
+    ]
+   }
+  },
+  {
+   "species": "anzu",
+   "label": "Anzu group",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "juvenile"
+   ],
+   "homeRange": {
+    "graze": [
+     -840,
+     520
+    ],
+    "drink": [
+     -520,
+     300
+    ],
+    "rest": [
+     -920,
+     640
+    ],
+    "nest": [
+     -800,
+     450
+    ]
+   }
+  },
+  {
+   "species": "tyrannosaurus",
+   "label": "Tyrannosaurus rex",
+   "herd": [
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     620,
+     -700
+    ],
+    "drink": [
+     470,
+     -300
+    ],
+    "rest": [
+     760,
+     -820
+    ],
+    "nest": [
+     350,
+     -520
+    ]
+   }
+  },
+  {
+   "species": "tyrannosaurus",
+   "label": "Young Tyrannosaurus",
+   "herd": [
+    "juvenile"
+   ],
+   "homeRange": {
+    "graze": [
+     -1020,
+     760
+    ],
+    "drink": [
+     -520,
+     300
+    ],
+    "rest": [
+     -1120,
+     880
+    ],
+    "nest": [
+     -900,
+     640
+    ]
+   }
+  },
+  {
+   "species": "dakotaraptor",
+   "label": "Dakotaraptor pair",
+   "herd": [
+    "adult",
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     820,
+     620
+    ],
+    "drink": [
+     760,
+     900
+    ],
+    "rest": [
+     920,
+     520
+    ],
+    "nest": [
+     700,
+     700
+    ]
+   }
+  },
+  {
+   "species": "acheroraptor",
+   "label": "Acheroraptor group",
+   "herd": [
+    "adult",
+    "adult",
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     -680,
+     -80
+    ],
+    "drink": [
+     -470,
+     180
+    ],
+    "rest": [
+     -780,
+     40
+    ],
+    "nest": [
+     -620,
+     -160
+    ]
+   }
+  },
+  {
+   "species": "quetzalcoatlus",
+   "label": "Giant azhdarchid pair",
+   "herd": [
+    "adult",
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     180,
+     -420
+    ],
+    "drink": [
+     455,
+     -180
+    ],
+    "rest": [
+     -760,
+     620
+    ],
+    "nest": [
+     180,
+     -420
+    ]
+   }
+  },
+  {
+   "species": "borealosuchus",
+   "label": "Borealosuchus",
+   "herd": [
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     250,
+     150
+    ],
+    "drink": [
+     250,
+     150
+    ],
+    "rest": [
+     300,
+     220
+    ],
+    "nest": [
+     250,
+     150
+    ]
+   }
+  },
+  {
+   "species": "borealosuchus",
+   "label": "Borealosuchus (Mirror Lake)",
+   "herd": [
+    "adult",
+    "juvenile"
+   ],
+   "homeRange": {
+    "graze": [
+     430,
+     -210
+    ],
+    "drink": [
+     430,
+     -210
+    ],
+    "rest": [
+     480,
+     -160
+    ],
+    "nest": [
+     430,
+     -210
+    ]
+   }
+  },
+  {
+   "species": "borealosuchus",
+   "label": "Borealosuchus (North Lake)",
+   "herd": [
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     -700,
+     -900
+    ],
+    "drink": [
+     -700,
+     -900
+    ],
+    "rest": [
+     -640,
+     -830
+    ],
+    "nest": [
+     -700,
+     -900
+    ]
+   }
+  },
+  {
+   "species": "basilemys",
+   "label": "Basilemys group",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "juvenile"
+   ],
+   "homeRange": {
+    "graze": [
+     150,
+     560
+    ],
+    "drink": [
+     60,
+     470
+    ],
+    "rest": [
+     220,
+     640
+    ],
+    "nest": [
+     150,
+     560
+    ]
+   }
+  },
+  {
+   "species": "basilemys",
+   "label": "Basilemys (south pond)",
+   "herd": [
+    "adult",
+    "juvenile"
+   ],
+   "homeRange": {
+    "graze": [
+     760,
+     860
+    ],
+    "drink": [
+     800,
+     930
+    ],
+    "rest": [
+     700,
+     800
+    ],
+    "nest": [
+     760,
+     860
+    ]
+   }
+  },
+  {
+   "species": "alphadon",
+   "label": "Alphadon (night forest)",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     -560,
+     470
+    ],
+    "drink": [
+     -470,
+     300
+    ],
+    "rest": [
+     -650,
+     560
+    ],
+    "nest": [
+     -560,
+     470
+    ]
+   }
+  },
+  {
+   "species": "alphadon",
+   "label": "Alphadon (west forest)",
+   "herd": [
+    "adult",
+    "adult",
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     -1080,
+     -300
+    ],
+    "drink": [
+     -1000,
+     -180
+    ],
+    "rest": [
+     -1150,
+     -380
+    ],
+    "nest": [
+     -1080,
+     -300
+    ]
+   }
+  },
+  {
+   "species": "avisaurus",
+   "label": "Avisaurus flock",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     -420,
+     180
+    ],
+    "drink": [
+     -470,
+     210
+    ],
+    "rest": [
+     -560,
+     80
+    ],
+    "nest": [
+     -420,
+     180
+    ]
+   }
+  },
+  {
+   "species": "avisaurus",
+   "label": "Avisaurus flock (north lake)",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     -720,
+     -900
+    ],
+    "drink": [
+     -700,
+     -880
+    ],
+    "rest": [
+     -820,
+     -1020
+    ],
+    "nest": [
+     -720,
+     -900
+    ]
+   }
+  },
+  {
+   "species": "gar",
+   "label": "Gar school",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     235,
+     300
+    ],
+    "drink": [
+     235,
+     300
+    ],
+    "rest": [
+     245,
+     420
+    ],
+    "nest": [
+     235,
+     300
+    ]
+   }
+  },
+  {
+   "species": "gar",
+   "label": "Gar school (north river)",
+   "herd": [
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult",
+    "adult"
+   ],
+   "homeRange": {
+    "graze": [
+     120,
+     -620
+    ],
+    "drink": [
+     120,
+     -620
+    ],
+    "rest": [
+     140,
+     -480
+    ],
+    "nest": [
+     120,
+     -620
     ]
    }
   }
