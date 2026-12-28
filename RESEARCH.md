@@ -71,3 +71,52 @@ Rockies, fronting the retreating Western Interior Seaway.
 - North Dakota Geological Survey — subtropical coastal plain delta;
   broad-leafed trees, cycads, palms, ground ferns; Metasequoia petrified
   wood, sycamore, palm: https://www.dmr.nd.gov/dmr/ndgs/badlands
+
+## Akito dinosaur direction (Dec 28, 2026)
+Build dinosaurs from paleontology research: appearance, movement, habits, diet, temperament, individual + herd behavior, evidence-based where known, honest inference where not. Include nests, eggs, babies/juveniles — not only adults. Phase 1 starts Triceratops herd after Akito approves controls clarity fixes.
+
+## Triceratops (Phase 1, Dec 28 2026)
+
+Evidence vs inference, kept separate:
+
+- **Size/build (evidence):** ~8–9 m, ~3 m at shoulder, 6–10 t; low,
+  powerful quadruped; forelimbs upright under the body with slightly
+  bowed knees (trackways), not sprawling. Top speed estimates ~24 km/h;
+  routine movement walking. Game: pillar legs, amble ~1.3 m/s, alarm
+  repositioning faster but never galloping.
+- **Diet (evidence):** low browser 0.5–1.5 m; parrot-like beak crops,
+  36–40 dental-battery columns per side shear fibrous plants (palms,
+  cycads, ferns, rigid angiosperms). Game: head-down cropping graze.
+- **Horns/frill (evidence + debate):** solid frill; brow horns to ~1 m.
+  Healed lesions cluster where a rival's horns would strike (Farke et
+  al. 2009) — display, species recognition and rival contests are the
+  leading functions; defense against Tyrannosaurus secondary. Game:
+  alarm = adults face threat, horns forward, ring tightens; no charge
+  attack, shove only if crowded.
+- **Growth (evidence):** babies stub horns/small frill; juveniles brow
+  horns curve backward, frill edge spiky (epoccipitals); adults horns
+  forward, epoccipitals blunt/fused (Horner & Goodwin growth series).
+  Game models follow this per age class.
+- **Sociality (uncertain):** adults almost always found alone; a
+  three-juvenile bonebed and rare multi-individual sites (five together,
+  Naturalis) hint young grouped and adults sometimes associated. No
+  proof of permanent herds or a defensive circle. Game: small family
+  group, young at center — **labelled inference** for playability.
+- **Nesting (unknown for Triceratops):** no confirmed eggs/nest.
+  Relative Protoceratops: nest of 15 juveniles suggesting extended
+  nest stay/parental care (Fastovsky et al. 2011); soft-shelled eggs
+  buried in sediment (2020 embryo study). Game: afternoon visits to a
+  nesting scrape near the home range — inference, eggs not shown as
+  Triceratops fact. Existing egg-mound habitat remains a discovery site.
+- **Daily rhythm (inference):** no fossil evidence for time-of-day
+  behavior. Graze dawn/morning, drink noon, nest/graze afternoon, rest
+  in shade at night follows large-herbivore analogues.
+
+Sources: https://all-lifes.com/en/dino/triceratops/ ·
+https://extinctatlas.org/species-guide/triceratops-behavior/ ·
+https://dinos101.com/en/species/triceratops-horridus/ ·
+https://www.dinosauriatree.com/dinosaurs/triceratops-horridus/ ·
+https://www.gbif.org/species/113684498 ·
+https://dinolifepedia.com/en/terms/frill-parietal-squamosal-frill ·
+https://www.smithsonianmag.com/science-nature/at-last-a-true-protoceratops-nest-126252413/ ·
+https://dlab.epfl.ch/wikispeedia/wpcd/wp/t/Triceratops.htm
