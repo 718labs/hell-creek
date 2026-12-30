@@ -12,15 +12,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="src/style.css?v=20261228-hc00016">
+<link rel="stylesheet" href="src/style.css?v=20261229-hc00017">
 <script type="importmap">
 {"imports": {
-  "three": "./vendor/three.module.min.js?v=20261228-hc00016",
-  "@terra/engine-core": "./vendor/terra/engine-core/index.js?v=20261228-hc00016",
-  "@terra/engine-state": "./vendor/terra/engine-state/index.js?v=20261228-hc00016",
-  "@terra/engine-ui": "./vendor/terra/engine-ui/index.js?v=20261228-hc00016",
-  "@terra/engine-entities": "./vendor/terra/engine-entities/index.js?v=20261228-hc00016",
-  "@terra/plugin-naturalist": "./vendor/terra/plugin-naturalist/index.js?v=20261228-hc00016"
+  "three": "./vendor/three.module.min.js?v=20261229-hc00017",
+  "@terra/engine-core": "./vendor/terra/engine-core/index.js?v=20261229-hc00017",
+  "@terra/engine-state": "./vendor/terra/engine-state/index.js?v=20261229-hc00017",
+  "@terra/engine-ui": "./vendor/terra/engine-ui/index.js?v=20261229-hc00017",
+  "@terra/engine-entities": "./vendor/terra/engine-entities/index.js?v=20261229-hc00017",
+  "@terra/plugin-naturalist": "./vendor/terra/plugin-naturalist/index.js?v=20261229-hc00017"
 }}
 </script>
 </head>
@@ -140,10 +140,10 @@
       if (swReloaded || !window.__terra) return; // first install: no reload loop
       swReloaded = true; location.reload();
     });
-    navigator.serviceWorker.register("sw.js?v=20261228-hc00016")
+    navigator.serviceWorker.register("sw.js?v=20261229-hc00017")
       .then(r => r.update()).catch(() => {});
   }
 </script>
-<script type="module" src="src/main.js?v=20261228-hc00016"></script>
+<script type="module" src="src/main.js?v=20261229-hc00017"></script>
 </body>
 </html>
